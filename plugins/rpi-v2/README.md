@@ -2,7 +2,12 @@
 
 **R**esearch, **P**lanning, **I**mplementation - context engineering workflow for AI-assisted development.
 
-> **rpi-v2** is a port of [hoblin](https://github.com/hoblin)'s `rpi` plugin from [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace), as of rpi 2.1.0 (commit `15b4371`), the last version with `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`. It is MIT-licensed by hoblin (see [LICENSE](LICENSE)). Changes from upstream: the plugin is named `rpi-v2` (so it installs next to `rpi` 3.x without a clash), and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing.
+## Origin and credits
+
+- **rpi is [hoblin](https://github.com/hoblin)'s work**, published in [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace). `rpi-v2` is a port of rpi 2.1.0, as of commit [`15b4371`](https://github.com/hoblin/claude-ruby-marketplace/tree/15b43715d7260261708ae4a00ca2c31704f8938f/plugins/rpi): the last version with `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`, which rpi 3.0 removed.
+- **It goes back to HumanLayer.** In hoblin's words: "This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)."
+- **License:** MIT, Copyright (c) 2025 hoblin. See [LICENSE](LICENSE), kept as upstream ships it.
+- **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing. Everything else is hoblin's 2.1.0 as it was.
 
 ## Philosophy
 
@@ -125,6 +130,7 @@ rpi-v2/
 │   ├── document-code/SKILL.md
 │   ├── sessions/SKILL.md
 │   ├── thoughts_init/SKILL.md
+│   ├── gh-issue/SKILL.md
 │   ├── brainstorm/SKILL.md    # Roles in the software factory
 │   ├── manager/SKILL.md
 │   ├── worker/SKILL.md
@@ -298,6 +304,7 @@ The skills a software factory runs on: a manager session leads worker sessions, 
 | **`/rpi-v2:brainstorm`** | Thinking a decision through with the human, and keeping the brainstorm note |
 | **`/rpi-v2:manager`** | Turning decisions into tickets, handing them to workers, relaying between workers and the human |
 | **`/rpi-v2:worker`** | Delivering one feature as a senior engineer |
+| **`/rpi-v2:gh-issue`** | Writing a GitHub issue that hands the human's decisions to the worker who will deliver them |
 | **`/rpi-v2:copilot-assisted-feature-delivery`** | Finishing a pull request with Copilot as its reviewer |
 | **`/rpi-v2:self-reviewed-feature-delivery`** | Finishing a pull request through blind self-review by reviewer subagents |
 

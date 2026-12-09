@@ -22,7 +22,7 @@ Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every p
 
 ### rpi-v2: 1.0.0 (initial)
 
-Port of [hoblin](https://github.com/hoblin)'s `rpi` plugin from [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace) as of rpi 2.1.0 (commit `15b4371`), the last version before rpi 3.0 dropped `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`. MIT-licensed by hoblin; the upstream LICENSE ships in the plugin folder.
+Port of [hoblin](https://github.com/hoblin)'s `rpi` plugin from [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace) as of rpi 2.1.0 (commit `15b4371`), the last version before rpi 3.0 dropped `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`. As hoblin's README says, the workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents). MIT-licensed by hoblin; the upstream LICENSE ships in the plugin folder.
 
 #### Added
 - Skills: `brainstorm`, `commit`, `copilot-assisted-feature-delivery`, `create_handoff`, `create_note`, `create_plan`, `document-code`, `feature`, `gh-issue`, `implement_plan`, `iterate_plan`, `manager`, `research_codebase`, `resume_handoff`, `review-pr`, `self-reviewed-feature-delivery`, `sessions`, `thoughts_init`, `validate_plan`, `worker`.
@@ -30,9 +30,11 @@ Port of [hoblin](https://github.com/hoblin)'s `rpi` plugin from [hoblin/claude-r
 - Executables in `bin/` (`session-*`, `session2md`, `rpi-v2-spec-metadata`) and the SessionStart hook that lists them.
 
 #### Changed from upstream
-- Plugin and namespace renamed `rpi` → `rpi-v2` (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …), so it installs next to `rpi` 3.x.
+- Plugin and namespace renamed `rpi` → `rpi-v2` (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …), so its commands and agents never clash with `rpi` 3.x's.
 - Thoughts live in a plain `./thoughts/` directory per repository instead of a `~/thoughts` git repository with symlinks. `thoughts-sync`, `thoughts-status`, `thoughts-init-repo` and every sync step are removed; `thoughts_init` only creates `./thoughts/shared/{handoffs,plans,research,notes}` and leaves `.gitignore` alone.
 - `spec-metadata` moves to `bin/rpi-v2-spec-metadata`.
+- `research_codebase` drops its notes on HumanLayer's `./thoughts/searchable/` hard-link directory, which this layout doesn't have.
+- The plugin README lists `gh-issue`, which upstream's README left out.
 
 ## [1.1.0] — 2026-04-21
 

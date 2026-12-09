@@ -45,7 +45,7 @@ Note: version pinning (`ruby-llm-v1` vs future `ruby-llm-v2`) is handled by the 
 | :--- | :--- | :--- |
 | [`ruby-llm-v1`](plugins/ruby-llm-v1/) | RubyLLM 1.x | chat, tools, structured output, streaming, Rails integration, agents, embeddings, moderation, transcription. Verified line-by-line against upstream source. |
 | [`rails-testing-v8`](plugins/rails-testing-v8/) | Rails 8.x | Minitest + fixtures. Test database, model/controller/integration/system/mailer/job/Action Cable tests, parallel testing, CI. Projects the official Rails 8.1.3 testing guide. |
-| [`rpi-v2`](plugins/rpi-v2/) | rpi 2.x workflow | Research, Planning, Implementation: [hoblin](https://github.com/hoblin)'s `rpi` 2.1.0 with the planning skills (`create_plan`, `iterate_plan`, `implement_plan`, `validate_plan`) and `commit`, plus research, handoff, review and delivery skills and their subagents. Thoughts in a plain `./thoughts/` per repository, no sync. MIT, by hoblin. |
+| [`rpi-v2`](plugins/rpi-v2/) | rpi 2.x workflow | Research, Planning, Implementation: a port of [hoblin](https://github.com/hoblin)'s [`rpi`](https://github.com/hoblin/claude-ruby-marketplace) 2.1.0 with the planning skills (`create_plan`, `iterate_plan`, `implement_plan`, `validate_plan`) and `commit`, plus research, handoff, review and delivery skills and their subagents. Thoughts in a plain `./thoughts/` per repository, no sync. The workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents). MIT, by hoblin. |
 
 More coming. Want one published here? See [CONTRIBUTING.md](CONTRIBUTING.md).
 

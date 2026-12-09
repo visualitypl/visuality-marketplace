@@ -142,7 +142,6 @@ Then wait for the user's research query.
      [Relevant insights from thoughts/ directory with references]
      - `./thoughts/shared/something.md` - Historical decision about X
      - `./thoughts/local/notes.md` - Past exploration of Y
-     Note: Paths exclude "searchable/" even if found there
 
      ## Related Research
      [Links to other research documents in ./thoughts/shared/research/]
@@ -193,14 +192,6 @@ Then wait for the user's research query.
   - ALWAYS wait for all sub-agents to complete before synthesizing (step 4)
   - ALWAYS gather metadata before writing the document (step 5 before step 6)
   - NEVER write the research document with placeholder values
-- **Path handling**: The ./thoughts/searchable/ directory contains hard links for searching
-  - Always document paths by removing ONLY "searchable/" - preserve all other subdirectories
-  - Examples of correct transformations:
-    - `./thoughts/searchable/username/old_stuff/notes.md` → `./thoughts/username/old_stuff/notes.md`
-    - `./thoughts/searchable/shared/prs/123.md` → `./thoughts/shared/prs/123.md`
-    - `./thoughts/searchable/global/shared/templates.md` → `./thoughts/global/shared/templates.md`
-  - NEVER change username/ to shared/ or vice versa - preserve the exact directory structure
-  - This ensures paths are correct for editing and navigation
 - **Frontmatter consistency**:
   - Always include frontmatter at the beginning of research documents
   - Keep frontmatter fields consistent across all research documents

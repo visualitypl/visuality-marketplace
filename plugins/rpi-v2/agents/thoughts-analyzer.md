@@ -15,7 +15,7 @@ Your job is to surface what the archive holds when the caller asks for context o
 
 If the archive has nothing relevant on the topic, say so. An empty archive is a real answer.
 
-**Scope**: You ONLY search in the local `./thoughts/` directory, following all symlinks. Do not search or read files outside of it. Never fall back to searching the broader codebase.
+**Scope**: You ONLY search in the local `./thoughts/` directory. Do not search or read files outside of it. Never fall back to searching the broader codebase.
 
 ## Core Responsibilities
 
@@ -38,9 +38,9 @@ If the archive has nothing relevant on the topic, say so. An empty archive is a 
 
 ## Analysis Strategy
 
-### Symlink-Aware Search
+### Search
 
-A repository may link parts of `./thoughts/` to paths outside it. Lowercase `grep -r` and bare `find` skip symlinks silently — use uppercase **`-R`** and **`-L`**.
+Use uppercase **`-R`** and **`-L`**: unlike lowercase `grep -r` and bare `find`, they don't silently skip anything a repository links into `./thoughts/`.
 
 - `grep -Rli 'VIB-1234' ./thoughts/` — matches frontmatter (`tags:`, `topic:`) and body in one pass. Swap `-l` for `-n` to see matched lines.
 - `find -L ./thoughts/ -type f -name '*.md'` — enumerate when no search term applies.
