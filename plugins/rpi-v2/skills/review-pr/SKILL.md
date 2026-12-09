@@ -6,7 +6,7 @@ argument-hint: "[review|re-review|self-review|address-feedback] <pr> [additional
 ## Input Format
 
 ```
-/rpi:review-pr [mode] [PR] [additional instructions]
+/rpi-v2:review-pr [mode] [PR] [additional instructions]
 ```
 
 - **mode** (optional): `review` (default), `re-review`, `self-review`, or `address-feedback`
@@ -15,12 +15,12 @@ argument-hint: "[review|re-review|self-review|address-feedback] <pr> [additional
 
 Examples:
 ```
-/rpi:review-pr #1234
-/rpi:review-pr re-review #1234
-/rpi:review-pr self-review #1234
-/rpi:review-pr address-feedback #1234
-/rpi:review-pr #1234 exclude config/locales and .yml files
-/rpi:review-pr re-review #1234 skip rails guru because it is not a rails project
+/rpi-v2:review-pr #1234
+/rpi-v2:review-pr re-review #1234
+/rpi-v2:review-pr self-review #1234
+/rpi-v2:review-pr address-feedback #1234
+/rpi-v2:review-pr #1234 exclude config/locales and .yml files
+/rpi-v2:review-pr re-review #1234 skip rails guru because it is not a rails project
 ```
 
 ## Process
@@ -98,7 +98,7 @@ Wait for ticket details before proceeding — "Step 4: Gather Historical Context
 Spawn the **thoughts-analyzer** subagent to find historical knowledge about affected features.
 
 ```
-subagent_type: rpi:thoughts-analyzer
+subagent_type: rpi-v2:thoughts-analyzer
 
 Prompt: "What do we know about <ticket reference and title from "Step 3: Fetch Original Ticket">? What decisions, constraints, and trade-offs should reviewers be aware of?"
 ```
@@ -123,9 +123,9 @@ Spawn the review subagents **in parallel** using the Task tool, each by its own 
 
 If re-review mode is activated, each subagent also receives the paths to `/tmp/pr_<NUMBER>_reviews.json`, `/tmp/pr_<NUMBER>_inline_comments.json`, and `/tmp/pr_<NUMBER>_conversation.json` (or `.txt` when `| toon` was applied at extraction — prefer token-efficient artifact formats) — receiving prior-feedback paths is what tells a reviewer it is a re-review; no mode flag is needed.
 
-**Spawn every reviewer whose domain exists in this repo — coverage is the point.** The full roster is the default; an omission needs a reason: the test-framework twin that doesn't apply (`rpi:review-tests-rspec` for RSpec repos, `rpi:review-tests-minitest` for minitest repos — pick the one matching the stack, never both), a domain genuinely absent from the repo (no Rails reviewer in a non-Rails project), or an explicit user skip. Never trim the roster for brevity or token thrift — an unreviewed domain is a silent LGTM.
+**Spawn every reviewer whose domain exists in this repo — coverage is the point.** The full roster is the default; an omission needs a reason: the test-framework twin that doesn't apply (`rpi-v2:review-tests-rspec` for RSpec repos, `rpi-v2:review-tests-minitest` for minitest repos — pick the one matching the stack, never both), a domain genuinely absent from the repo (no Rails reviewer in a non-Rails project), or an explicit user skip. Never trim the roster for brevity or token thrift — an unreviewed domain is a silent LGTM.
 
-**No expert for a domain in the diff? Spawn the generalist.** When the stack includes a domain no expert reviewer covers (say, a Python service in the diff), spawn `rpi:review-generic` with the domain and a focus list — scope only: what to look for, never what you expect it to find. Better a generic reviewer than an unreviewed domain.
+**No expert for a domain in the diff? Spawn the generalist.** When the stack includes a domain no expert reviewer covers (say, a Python service in the diff), spawn `rpi-v2:review-generic` with the domain and a focus list — scope only: what to look for, never what you expect it to find. Better a generic reviewer than an unreviewed domain.
 
 **Critical:** Send a single message with all the Task tool calls to ensure parallel execution.
 
@@ -133,18 +133,18 @@ If re-review mode is activated, each subagent also receives the paths to `/tmp/p
 
 | `subagent_type` | Audits |
 |---|---|
-| `rpi:review-rails` | Rails conventions and architecture |
-| `rpi:review-ticket-delivery` | whether the PR delivers the ticket (always runs; carries the security sweep) |
-| `rpi:review-performance` | performance and cross-tenant leakage |
-| `rpi:review-tests-rspec` | test quality and coverage (RSpec repos) |
-| `rpi:review-tests-minitest` | test quality and coverage (minitest repos) |
-| `rpi:review-docs` | documentation quality and clarity |
-| `rpi:review-generic` | any domain in the diff with no expert reviewer (focus list from you) |
+| `rpi-v2:review-rails` | Rails conventions and architecture |
+| `rpi-v2:review-ticket-delivery` | whether the PR delivers the ticket (always runs; carries the security sweep) |
+| `rpi-v2:review-performance` | performance and cross-tenant leakage |
+| `rpi-v2:review-tests-rspec` | test quality and coverage (RSpec repos) |
+| `rpi-v2:review-tests-minitest` | test quality and coverage (minitest repos) |
+| `rpi-v2:review-docs` | documentation quality and clarity |
+| `rpi-v2:review-generic` | any domain in the diff with no expert reviewer (focus list from you) |
 
 Example spawn — same shape for all:
 
 ```
-subagent_type: rpi:review-rails
+subagent_type: rpi-v2:review-rails
 
 Prompt: "PR #<number>.
 Diff: /tmp/pr_<number>_diff.txt
@@ -158,7 +158,7 @@ Historical context: <thoughts-analyzer task output file path>
 
 Unless address-feedback mode is activated, skip to "Step 6: Judge Findings" below.
 
-Spawn **rpi:codebase-analyzer** and **rpi:codebase-pattern-finder** in parallel. Each receives:
+Spawn **rpi-v2:codebase-analyzer** and **rpi-v2:codebase-pattern-finder** in parallel. Each receives:
 - Paths to comment files and diff file in `/tmp/`
 - Historical context (from "Step 4: Gather Historical Context")
 - Any additional instructions from the user's input
@@ -227,7 +227,7 @@ gh pr review <PR_NUMBER> --request-changes --body "<review body>"
 
 Your role changes from orchestrator to doer. You now have the judgment results — act on them.
 
-1. **Fix concerns** — Address [major] and [minor] issues directly in code. Apply [nit]s at own discretion. Where a fix touches a comment or docstring, activate the `rpi:document-code` skill.
+1. **Fix concerns** — Address [major] and [minor] issues directly in code. Apply [nit]s at own discretion. Where a fix touches a comment or docstring, activate the `rpi-v2:document-code` skill.
 2. **Commit and push** — Commit the fixes with a descriptive message and push to the PR branch.
 3. **Monitor CI** — Arm a Monitor on the checks and go on; a CI failure reaches you through it.
 

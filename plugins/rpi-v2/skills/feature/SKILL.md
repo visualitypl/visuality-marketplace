@@ -6,7 +6,7 @@ argument-hint: "<ticket URL or ID> [additional instructions]"
 ## Input Format
 
 ```
-/rpi:feature <TICKET> [additional instructions]
+/rpi-v2:feature <TICKET> [additional instructions]
 ```
 
 - **TICKET**: the ticket's URL or ID (required)
@@ -14,9 +14,9 @@ argument-hint: "<ticket URL or ID> [additional instructions]"
 
 Examples:
 ```
-/rpi:feature https://linear.app/team/ENG-1234
-/rpi:feature #47
-/rpi:feature ENG-1234 the SpaceshipLauncher class must inherit from BaseVehicle
+/rpi-v2:feature https://linear.app/team/ENG-1234
+/rpi-v2:feature #47
+/rpi-v2:feature ENG-1234 the SpaceshipLauncher class must inherit from BaseVehicle
 ```
 
 ## Context
@@ -37,7 +37,7 @@ Update the ticket: assign to "me", change status to "In Progress"
 
 ### Step 2: Gather Historical Context
 
-Spawn `rpi:thoughts-analyzer` with ticket reference, title, description, acceptance criteria, and any additional instructions from user input.
+Spawn `rpi-v2:thoughts-analyzer` with ticket reference, title, description, acceptance criteria, and any additional instructions from user input.
 
 DO NOT proceed to Step 3 until this subagent returns. Its output is required input for Step 3.
 
@@ -45,8 +45,8 @@ DO NOT proceed to Step 3 until this subagent returns. Its output is required inp
 
 After Step 2 completes, spawn research subagents in parallel, passing ticket info, historical context output from Step 2, and any additional instructions from user input:
 
-`rpi:codebase-pattern-finder` - find similar implementations to model after
-`rpi:codebase-analyzer` - analyze the area being modified
+`rpi-v2:codebase-pattern-finder` - find similar implementations to model after
+`rpi-v2:codebase-analyzer` - analyze the area being modified
 
 Wait for both subagents to complete before proceeding.
 
@@ -60,7 +60,7 @@ The research reports point you to the code; Design reads it and decides how the 
 
 ### Step 5: Implementation
 
-Activate the `rpi:document-code` skill before modifying any file.
+Activate the `rpi-v2:document-code` skill before modifying any file.
 Follow Rails best practices, CLAUDE.md, and any additional instructions from user input.
 Keep code clean and DRY.
 When modifying code: fix lurking bugs, refactor, add missing tests and regression tests.
@@ -96,11 +96,11 @@ Fix flaky tests – don't just retry; stabilize the test.
 
 ### Step 10: Delivery
 
-Follow the delivery skill the repository's `CLAUDE.md` or the human names: `rpi:copilot-assisted-feature-delivery` or `rpi:self-reviewed-feature-delivery`.
+Follow the delivery skill the repository's `CLAUDE.md` or the human names: `rpi-v2:copilot-assisted-feature-delivery` or `rpi-v2:self-reviewed-feature-delivery`.
 
 ### Step 11: Handover
 
-Record what the work decided, with `rpi:create_note`: the decisions made along the way, the ticket's scope widened or narrowed, and why. How it was built stays in the code; the note keeps what the code can't show, for the next agent who comes to this part of the project.
+Record what the work decided, with `rpi-v2:create_note`: the decisions made along the way, the ticket's scope widened or narrowed, and why. How it was built stays in the code; the note keeps what the code can't show, for the next agent who comes to this part of the project.
 
 ## Conventions (Beautiful Code)
 
@@ -108,6 +108,6 @@ Boy Scout Rule: Leave the code cleaner than you found it.
 Favor Plain Old Ruby Objects (POROs) and service objects; keep controllers and models thin.
 Avoid N+1 queries by using includes (and consider Bullet for detection).
 Use clear, explicit naming; avoid magic values.
-Documentation follows the `rpi:document-code` skill.
+Documentation follows the `rpi-v2:document-code` skill.
 Use squash merges to keep commit history clean.
 Write small, focused commits using Conventional Commits (feat:, chore:, fix:)

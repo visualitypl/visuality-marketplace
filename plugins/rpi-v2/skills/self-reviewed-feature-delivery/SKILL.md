@@ -5,7 +5,7 @@ description: Finish a pull request through blind self-review by reviewer subagen
 
 # Self-reviewed feature delivery
 
-The implementation is written; this loop brings the pull request to the merge with reviewer subagents, run by `rpi:review-pr` in its self-review mode. They read the change cold, without the decisions and reasons you carry, so their review is advice to weigh, not a gate to pass. That same blindness is their value: free of your assumptions, they see what you've stopped seeing, and even a wrong finding points at a place worth a second look. With the review skill you verify each finding against the code and fix what you accept.
+The implementation is written; this loop brings the pull request to the merge with reviewer subagents, run by `rpi-v2:review-pr` in its self-review mode. They read the change cold, without the decisions and reasons you carry, so their review is advice to weigh, not a gate to pass. That same blindness is their value: free of your assumptions, they see what you've stopped seeing, and even a wrong finding points at a place worth a second look. With the review skill you verify each finding against the code and fix what you accept.
 
 ## The reviewers
 
@@ -15,7 +15,7 @@ Each reviewer reads the diff, the ticket and the history, and nothing of yours. 
 
 The pull request stays a draft until the loop ends.
 
-1. **Run `/rpi:review-pr self-review <number>`.** One pass reviews the change, judges the findings, fixes what you accept and pushes. Put a Monitor on CI and go on to the next pass; a CI failure reaches you through it.
+1. **Run `/rpi-v2:review-pr self-review <number>`.** One pass reviews the change, judges the findings, fixes what you accept and pushes. Put a Monitor on CI and go on to the next pass; a CI failure reaches you through it.
 2. **Run it again with only the reviewers whose findings you fixed,** and repeat. A reviewer that found a problem focused on it and may have passed over others; with that problem fixed, a fresh blind pass reads the change without the focus it gave itself.
 3. **The loop ends when a pass leaves no finding you accept.**
 

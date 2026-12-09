@@ -14,7 +14,7 @@ puts JSON.generate(
   hookSpecificOutput: {
     hookEventName: "SessionStart",
     additionalContext: <<~TEXT
-      The rpi plugin puts these executables on your PATH:
+      The rpi-v2 plugin puts these executables on your PATH:
 
       #{lines.map { |line| "- #{line}" }.join("\n")}
 

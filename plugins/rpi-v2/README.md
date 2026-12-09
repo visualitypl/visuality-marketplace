@@ -20,7 +20,7 @@ A bad line of code is just one bad line. A bad line in a **plan** creates hundre
 claude plugin install rpi@claude-ruby-marketplace
 ```
 
-Then run `/rpi:thoughts-init` to set up the thoughts system. The command will:
+Then run `/rpi-v2:thoughts-init` to set up the thoughts system. The command will:
 1. Check if `~/thoughts/` exists and create it if needed
 2. Install helper scripts to `~/thoughts/bin/`
 3. Configure PATH (may require terminal restart)
@@ -33,7 +33,7 @@ The key insight: **you will start new sessions frequently**. Each session produc
 ```
 SESSION 1: Create Plan
 ─────────────────────────────────────────────────────────────
-/rpi:create_plan MYX-123
+/rpi-v2:create_plan MYX-123
   → Agent spawns research subagents
   → Agent asks questions on key decisions
   → Agent writes plan to thoughts/shared/plans/
@@ -47,7 +47,7 @@ SESSION 2: Iterate Plan (fresh context)
 ─────────────────────────────────────────────────────────────
 (review plan file yourself first)
 
-/rpi:iterate_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
+/rpi-v2:iterate_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
   - Review ticket, parent task, sibling subtasks
   - Narrow scope to current task only
   → Agent reads plan, updates it, runs thoughts-sync
@@ -58,7 +58,7 @@ SESSION 2: Iterate Plan (fresh context)
 
 SESSION 3: Iterate Plan again (fresh context)
 ─────────────────────────────────────────────────────────────
-/rpi:iterate_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
+/rpi-v2:iterate_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
   - Wrong order of phases 5 and 6
   → Agent fixes, syncs
 ─────────────────────────────────────────────────────────────
@@ -68,7 +68,7 @@ SESSION 3: Iterate Plan again (fresh context)
 
 SESSION 4: Implement Phase 1 (fresh context)
 ─────────────────────────────────────────────────────────────
-/rpi:implement_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
+/rpi-v2:implement_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
   Start phase 1
   → Agent reads plan, implements phase 1
   → Agent updates checkboxes, commits code
@@ -79,7 +79,7 @@ SESSION 4: Implement Phase 1 (fresh context)
 
 SESSION 5: Continue Implementation (fresh context)
 ─────────────────────────────────────────────────────────────
-/rpi:implement_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
+/rpi-v2:implement_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
   Phase 1 done, continue with phases 2 and 3
   → Agent reads plan, sees phase 1 ✓, continues
 ─────────────────────────────────────────────────────────────
@@ -94,7 +94,7 @@ SESSION 5: Continue Implementation (fresh context)
 ## Plugin Contents
 
 ```
-rpi/
+rpi-v2/
 ├── agents/                    # Research + review subagents
 │   ├── codebase-analyzer.md
 │   ├── codebase-pattern-finder.md
@@ -158,47 +158,47 @@ The plugin expects a thoughts repository at `~/thoughts/` with this structure:
 
 ## Research Subagents
 
-These agents are spawned by `/rpi:create_plan` and `/rpi:research_codebase` to gather context:
+These agents are spawned by `/rpi-v2:create_plan` and `/rpi-v2:research_codebase` to gather context:
 
 ### Codebase Agents
 
 | Agent | Purpose |
 |-------|---------|
-| **rpi:codebase-analyzer** | Traces data flow, understands HOW code works |
-| **rpi:codebase-pattern-finder** | Finds existing patterns to model new code after |
+| **rpi-v2:codebase-analyzer** | Traces data flow, understands HOW code works |
+| **rpi-v2:codebase-pattern-finder** | Finds existing patterns to model new code after |
 
 ### External Research Agents
 
 | Agent | Purpose |
 |-------|---------|
-| **rpi:documentation-researcher** | Fetches library docs via Context7 |
-| **rpi:web-search-researcher** | Searches web for modern docs and best practices |
+| **rpi-v2:documentation-researcher** | Fetches library docs via Context7 |
+| **rpi-v2:web-search-researcher** | Searches web for modern docs and best practices |
 
 ### Thoughts Agents
 
 | Agent | Purpose |
 |-------|---------|
-| **rpi:thoughts-analyzer** | Discovers and analyzes documents in `thoughts/` directory |
+| **rpi-v2:thoughts-analyzer** | Discovers and analyzes documents in `thoughts/` directory |
 
 ## Review Subagents
 
-These agents are spawned in parallel by `/rpi:review-pr`, which picks the roster for the repo's tech stack. Each carries a static system prompt — the orchestrator hands them artifact paths and parameters, never interpretation:
+These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the roster for the repo's tech stack. Each carries a static system prompt — the orchestrator hands them artifact paths and parameters, never interpretation:
 
 | Agent | Audits |
 |-------|--------|
-| **rpi:review-rails** | Rails conventions and architecture |
-| **rpi:review-ticket-delivery** | whether the PR delivers the ticket (always runs; carries the security sweep) |
-| **rpi:review-performance** | performance and cross-tenant leakage |
-| **rpi:review-tests-rspec** | test quality and coverage (RSpec repos) |
-| **rpi:review-tests-minitest** | test quality and coverage (minitest repos) |
-| **rpi:review-docs** | documentation quality and clarity |
-| **rpi:review-generic** | any domain in the diff with no expert reviewer |
+| **rpi-v2:review-rails** | Rails conventions and architecture |
+| **rpi-v2:review-ticket-delivery** | whether the PR delivers the ticket (always runs; carries the security sweep) |
+| **rpi-v2:review-performance** | performance and cross-tenant leakage |
+| **rpi-v2:review-tests-rspec** | test quality and coverage (RSpec repos) |
+| **rpi-v2:review-tests-minitest** | test quality and coverage (minitest repos) |
+| **rpi-v2:review-docs** | documentation quality and clarity |
+| **rpi-v2:review-generic** | any domain in the diff with no expert reviewer |
 
 ## Commands
 
 ### Planning
 
-**`/rpi:create_plan`** - Create detailed implementation plans through interactive research
+**`/rpi-v2:create_plan`** - Create detailed implementation plans through interactive research
 
 - Spawns research subagents to gather codebase and external context
 - Interactive planning process with user feedback
@@ -206,7 +206,7 @@ These agents are spawned in parallel by `/rpi:review-pr`, which picks the roster
 - Each phase = one atomic commit
 - Output: `thoughts/shared/plans/YYYY-MM-DD/{ticket}-description.md`
 
-**`/rpi:iterate_plan`** - Update existing plans based on feedback
+**`/rpi-v2:iterate_plan`** - Update existing plans based on feedback
 
 - Focused, precise updates to existing plans
 - Confirms understanding before making changes
@@ -214,29 +214,29 @@ These agents are spawned in parallel by `/rpi:review-pr`, which picks the roster
 
 ### Implementation
 
-**`/rpi:implement_plan`** - Execute approved plan from `thoughts/shared/plans/`
+**`/rpi-v2:implement_plan`** - Execute approved plan from `thoughts/shared/plans/`
 
 - Follows plan's intent while adapting to reality
 - Implements each phase fully before moving to next
 - Updates checkboxes in plan files as work progresses
 - Pauses for manual verification after each phase
 
-**`/rpi:validate_plan`** - Verify implementation matches plan (for unsupervised runs)
+**`/rpi-v2:validate_plan`** - Verify implementation matches plan (for unsupervised runs)
 
 - Runs automated verification commands
 - Documents pass/fail status
 - Identifies deviations from plan
 
-**`/rpi:feature`** - One-shot feature implementation from branch to PR
+**`/rpi-v2:feature`** - One-shot feature implementation from branch to PR
 
-- Gathers historical context via `rpi:thoughts-analyzer`
-- Researches codebase via parallel `rpi:codebase-pattern-finder` and `rpi:codebase-analyzer`
+- Gathers historical context via `rpi-v2:thoughts-analyzer`
+- Researches codebase via parallel `rpi-v2:codebase-pattern-finder` and `rpi-v2:codebase-analyzer`
 - Implements feature following Rails best practices
 - Runs QA checks and creates draft PR
-- Self-reviews automatically once CI is green (`/rpi:review-pr` self-review) and marks the PR ready
+- Self-reviews automatically once CI is green (`/rpi-v2:review-pr` self-review) and marks the PR ready
 - For smaller features that don't need multi-session planning
 
-**`/rpi:review-pr`** - Multi-agent PR review with four modes
+**`/rpi-v2:review-pr`** - Multi-agent PR review with four modes
 
 - **review** (default) — full review, post findings to GitHub
 - **re-review** — verify previously requested changes were addressed
@@ -247,14 +247,14 @@ These agents are spawned in parallel by `/rpi:review-pr`, which picks the roster
 
 ### Research & Notes
 
-**`/rpi:research_codebase`** - Document codebase state before planning
+**`/rpi-v2:research_codebase`** - Document codebase state before planning
 
 - Spawns parallel sub-agents to investigate specific features
 - Synthesizes findings into research document
 - **ONLY documents, never suggests improvements** (documentarian role)
 - Output: `thoughts/shared/research/YYYY-MM-DD/{ticket}-description.md`
 
-**`/rpi:create_note`** - Capture findings as a persistent note
+**`/rpi-v2:create_note`** - Capture findings as a persistent note
 
 - Captures research findings, subagent outputs, or session context
 - Preserves content losslessly without synthesis or transformation
@@ -263,14 +263,14 @@ These agents are spawned in parallel by `/rpi:review-pr`, which picks the roster
 
 ### Session Continuity
 
-**`/rpi:create_handoff`** - Compact context for session transfer
+**`/rpi-v2:create_handoff`** - Compact context for session transfer
 
 - Concise context compaction without losing details
 - Captures: tasks, status, learnings, artifacts, next steps
 - Includes file:line references for recent changes
 - Output: `thoughts/shared/handoffs/{ticket}/YYYY-MM-DD/HH-MM-SS_description.md`
 
-**`/rpi:resume_handoff`** - Resume work from handoff document
+**`/rpi-v2:resume_handoff`** - Resume work from handoff document
 
 - Validates current state against handoff state
 - Creates action plan from handoff's next steps
@@ -278,21 +278,21 @@ These agents are spawned in parallel by `/rpi:review-pr`, which picks the roster
 
 ### Utilities
 
-**`/rpi:commit`** - Create git commits with user approval (no Claude attribution)
+**`/rpi-v2:commit`** - Create git commits with user approval (no Claude attribution)
 
-**`/rpi:document-code`** - The canon for comments and docstrings
+**`/rpi-v2:document-code`** - The canon for comments and docstrings
 
 - Loads before a comment gets written, not only when documentation is the task
 - Rails as the reference: the shape of a contract, where volume belongs, which layer you document
 - The delete test, plus the anti-patterns that recur — reasoning narrated in a docstring, restating the line below, shortening when the answer is deletion
 
-**`/rpi:thoughts-init`** - Initialize thoughts system for current repository
+**`/rpi-v2:thoughts-init`** - Initialize thoughts system for current repository
 
 - Diagnoses thoughts system state (~/thoughts, scripts, PATH, repo setup)
 - Reports "ready" if everything configured
 - Presents fixes needed and executes after authorization
 
-**`/rpi:sessions`** - Read an earlier Claude Code session through `session2md`
+**`/rpi-v2:sessions`** - Read an earlier Claude Code session through `session2md`
 
 ### Roles
 
@@ -300,15 +300,15 @@ The skills a software factory runs on: a manager session leads worker sessions, 
 
 | Skill | For |
 |-------|-----|
-| **`/rpi:brainstorm`** | Thinking a decision through with the human, and keeping the brainstorm note |
-| **`/rpi:manager`** | Turning decisions into tickets, handing them to workers, relaying between workers and the human |
-| **`/rpi:worker`** | Delivering one feature as a senior engineer |
-| **`/rpi:copilot-assisted-feature-delivery`** | Finishing a pull request with Copilot as its reviewer |
-| **`/rpi:self-reviewed-feature-delivery`** | Finishing a pull request through blind self-review by reviewer subagents |
+| **`/rpi-v2:brainstorm`** | Thinking a decision through with the human, and keeping the brainstorm note |
+| **`/rpi-v2:manager`** | Turning decisions into tickets, handing them to workers, relaying between workers and the human |
+| **`/rpi-v2:worker`** | Delivering one feature as a senior engineer |
+| **`/rpi-v2:copilot-assisted-feature-delivery`** | Finishing a pull request with Copilot as its reviewer |
+| **`/rpi-v2:self-reviewed-feature-delivery`** | Finishing a pull request through blind self-review by reviewer subagents |
 
 ## Executables
 
-On the agent's PATH while rpi is enabled, and runnable by hand. Each prints `--help`, whose first line says what the tool does: a SessionStart hook puts those lines into every session, and back after a compaction, so a new executable is listed on its own.
+On the agent's PATH while rpi-v2 is enabled, and runnable by hand. Each prints `--help`, whose first line says what the tool does: a SessionStart hook puts those lines into every session, and back after a compaction, so a new executable is listed on its own.
 
 `session2md` renders a session `.jsonl` as the conversation it was.
 

@@ -157,9 +157,9 @@ Always verify:
 ## Relationship to Other Commands
 
 Recommended workflow:
-1. `/rpi:implement_plan` - Execute the implementation
-2. `/rpi:commit` - Create atomic commits for changes
-3. `/rpi:validate_plan` - Verify implementation correctness
+1. `/rpi-v2:implement_plan` - Execute the implementation
+2. `/rpi-v2:commit` - Create atomic commits for changes
+3. `/rpi-v2:validate_plan` - Verify implementation correctness
 
 The validation works best after commits are made, as it can analyze the git history to understand what was implemented.
 

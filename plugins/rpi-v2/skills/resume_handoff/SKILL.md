@@ -36,9 +36,9 @@ I'll help you resume work from a handoff document. Let me find the available han
 
 Which handoff would you like to resume from?
 
-Tip: You can invoke this command directly with a handoff path: `/rpi:resume_handoff `./thoughts/shared/handoffs/ENG-XXXX/YYYY-MM-DD/HH-MM-SS_ENG-XXXX_description.md`
+Tip: You can invoke this command directly with a handoff path: `/rpi-v2:resume_handoff `./thoughts/shared/handoffs/ENG-XXXX/YYYY-MM-DD/HH-MM-SS_ENG-XXXX_description.md`
 
-or using a ticket number to resume from the most recent handoff for that ticket: `/rpi:resume_handoff ENG-XXXX`
+or using a ticket number to resume from the most recent handoff for that ticket: `/rpi-v2:resume_handoff ENG-XXXX`
 ```
 
 Then wait for the user's input.
@@ -199,7 +199,7 @@ Then wait for the user's input.
 ## Example Interaction Flow
 
 ```
-User: /rpi:resume_handoff specification/feature/handoffs/handoff-0.md
+User: /rpi-v2:resume_handoff specification/feature/handoffs/handoff-0.md
 Assistant: Let me read and analyze that handoff document...
 
 [Reads handoff completely]

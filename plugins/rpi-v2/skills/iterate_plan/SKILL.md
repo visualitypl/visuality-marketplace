@@ -70,11 +70,11 @@ If the user's feedback requires understanding new code patterns or validating as
    Use the right agent for each type of research:
 
    **For code investigation:**
-   - **rpi:codebase-analyzer** - To find and understand implementation details
-   - **rpi:codebase-pattern-finder** - To find similar patterns
+   - **rpi-v2:codebase-analyzer** - To find and understand implementation details
+   - **rpi-v2:codebase-pattern-finder** - To find similar patterns
 
    **For historical context:**
-   - **rpi:thoughts-analyzer** - To discover and extract insights from documents
+   - **rpi-v2:thoughts-analyzer** - To discover and extract insights from documents
 
    **Be EXTREMELY specific about directories**:
    - If the change involves "WUI", specify `humanlayer-wui/` directory
@@ -225,13 +225,13 @@ When spawning research sub-tasks:
 
 **Scenario 1: User provides everything upfront**
 ```
-User: /rpi:iterate_plan ./thoughts/shared/plans/2025-10-16/feature.md - add phase for error handling
+User: /rpi-v2:iterate_plan ./thoughts/shared/plans/2025-10-16/feature.md - add phase for error handling
 Assistant: [Reads plan, researches error handling patterns, updates plan]
 ```
 
 **Scenario 2: User provides just plan file**
 ```
-User: /rpi:iterate_plan ./thoughts/shared/plans/2025-10-16/feature.md
+User: /rpi-v2:iterate_plan ./thoughts/shared/plans/2025-10-16/feature.md
 Assistant: I've found the plan. What changes would you like to make?
 User: Split Phase 2 into two phases - one for backend, one for frontend
 Assistant: [Proceeds with update]
@@ -239,7 +239,7 @@ Assistant: [Proceeds with update]
 
 **Scenario 3: User provides no arguments**
 ```
-User: /rpi:iterate_plan
+User: /rpi-v2:iterate_plan
 Assistant: Which plan would you like to update? Please provide the path...
 User: ./thoughts/shared/plans/2025-10-16/feature.md
 Assistant: I've found the plan. What changes would you like to make?

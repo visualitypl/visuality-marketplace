@@ -76,7 +76,7 @@ Once this is completed, you should respond to the user with the template between
 Handoff created and synced! You can resume from this handoff in a new session with the following command:
 
 ```bash
-/rpi:resume_handoff path/to/handoff.md
+/rpi-v2:resume_handoff path/to/handoff.md
 ```
 </template_response>
 
@@ -86,7 +86,7 @@ for example (between <example_response></example_response> XML tags - do NOT inc
 Handoff created and synced! You can resume from this handoff in a new session with the following command:
 
 ```bash
-/rpi:resume_handoff ./thoughts/shared/handoffs/ENG-XXXX/2025-01-08/13-44-55_ENG-XXXX_create-context-compaction.md
+/rpi-v2:resume_handoff ./thoughts/shared/handoffs/ENG-XXXX/2025-01-08/13-44-55_ENG-XXXX_create-context-compaction.md
 ```
 </example_response>
 

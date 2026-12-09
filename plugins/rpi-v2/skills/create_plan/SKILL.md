@@ -28,8 +28,8 @@ Please provide:
 
 I'll analyze this information and work with you to create a comprehensive plan.
 
-Tip: You can also invoke this command with a ticket file directly: `/rpi:create_plan ./thoughts/username/tickets/eng_1234.md`
-For deeper analysis, try: `/rpi:create_plan think deeply about ./thoughts/username/tickets/eng_1234.md`
+Tip: You can also invoke this command with a ticket file directly: `/rpi-v2:create_plan ./thoughts/username/tickets/eng_1234.md`
+For deeper analysis, try: `/rpi-v2:create_plan think deeply about ./thoughts/username/tickets/eng_1234.md`
 ```
 
 Then wait for the user's input.
@@ -48,14 +48,14 @@ Then wait for the user's input.
    - **NEVER** read files partially - if a file is mentioned, read it completely
 
 2. **Gather Historical Context**:
-   Spawn `rpi:thoughts-analyzer` with ticket reference, title, description, and acceptance criteria.
+   Spawn `rpi-v2:thoughts-analyzer` with ticket reference, title, description, and acceptance criteria.
 
    DO NOT proceed to step 3 until this subagent returns. Its output is required input for step 3.
 
 3. **Spawn codebase research tasks**:
    After step 2 completes, spawn research subagents in parallel, passing ticket info and historical context output from step 2:
 
-   - Use the **rpi:codebase-analyzer** agent to find and understand how the current implementation works
+   - Use the **rpi-v2:codebase-analyzer** agent to find and understand how the current implementation works
    - If a Linear ticket is mentioned, use the **linear-ticket-reader** agent to get full details
 
    These agents will:
@@ -109,8 +109,8 @@ After getting initial clarifications:
    - Use the right agent for each type of research:
 
    **For codebase research:**
-   - **rpi:codebase-analyzer** - To find and understand implementation details (e.g., "analyze how [system] works")
-   - **rpi:codebase-pattern-finder** - To find similar features we can model after
+   - **rpi-v2:codebase-analyzer** - To find and understand implementation details (e.g., "analyze how [system] works")
+   - **rpi-v2:codebase-pattern-finder** - To find similar features we can model after
 
    **For related tickets:**
    - **linear-searcher** - To find similar issues or past implementations

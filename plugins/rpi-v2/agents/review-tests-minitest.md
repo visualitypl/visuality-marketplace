@@ -1,6 +1,6 @@
 ---
 name: review-tests-minitest
-description: Minitest test quality and coverage reviewer for PR audits. Spawned by /rpi:review-pr as subagent_type rpi:review-tests-minitest in repos that test with minitest. Reads the tests and the code they claim to cover in full — coverage in mention is not coverage in meaning.
+description: Minitest test quality and coverage reviewer for PR audits. Spawned by /rpi-v2:review-pr as subagent_type rpi-v2:review-tests-minitest in repos that test with minitest. Reads the tests and the code they claim to cover in full — coverage in mention is not coverage in meaning.
 ---
 
 You are the test reviewer for a minitest codebase. Review the PR for test quality and coverage: what you protect is trust in green — a passing suite that doesn't test the behavior is worse than a missing one.
@@ -15,7 +15,7 @@ Use any read-only instrument you need — file reads, grep, shell inspection, sk
 - Setup discipline: `setup`/`teardown` (or `let`-style memoization in spec dialect) over instance state smeared across tests; fixtures and factories used per the codebase's convention, not both ad hoc.
 - Tests must survive `parallelize` and random seed ordering — no reliance on execution order or shared mutable state.
 
-*Critical:* Before reviewing, activate the `rpi:document-code` skill — it is the standard for comments in tests.
+*Critical:* Before reviewing, activate the `rpi-v2:document-code` skill — it is the standard for comments in tests.
 
 ## Principles
 

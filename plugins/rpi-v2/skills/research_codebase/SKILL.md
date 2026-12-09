@@ -45,16 +45,16 @@ Then wait for the user's research query.
    - We now have specialized agents that know how to do specific research tasks:
 
    **For codebase research:**
-   - Use the **rpi:codebase-analyzer** agent to find and understand HOW specific code works (without critiquing it)
-   - Use the **rpi:codebase-pattern-finder** agent to find examples of existing patterns (without evaluating them)
+   - Use the **rpi-v2:codebase-analyzer** agent to find and understand HOW specific code works (without critiquing it)
+   - Use the **rpi-v2:codebase-pattern-finder** agent to find examples of existing patterns (without evaluating them)
 
    **IMPORTANT**: All agents are documentarians, not critics. They will describe what exists without suggesting improvements or identifying issues.
 
    **For thoughts directory:**
-   - Use the **rpi:thoughts-analyzer** agent to discover and extract key insights from documents (only the most relevant ones)
+   - Use the **rpi-v2:thoughts-analyzer** agent to discover and extract key insights from documents (only the most relevant ones)
 
    **For web research (only if user explicitly asks):**
-   - Use the **rpi:web-search-researcher** agent for external documentation and resources
+   - Use the **rpi-v2:web-search-researcher** agent for external documentation and resources
    - IF you use web-research agents, instruct them to return LINKS with their findings, and please INCLUDE those links in your final report
 
    **For Linear tickets (if relevant):**
