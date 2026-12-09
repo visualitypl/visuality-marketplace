@@ -18,6 +18,22 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.2.0] — 2026-12-10
+
+### rpi-v2: 1.0.0 (initial)
+
+Port of [hoblin](https://github.com/hoblin)'s `rpi` plugin from [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace) as of rpi 2.1.0 (commit `15b4371`), the last version before rpi 3.0 dropped `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`. MIT-licensed by hoblin; the upstream LICENSE ships in the plugin folder.
+
+#### Added
+- Skills: `brainstorm`, `commit`, `copilot-assisted-feature-delivery`, `create_handoff`, `create_note`, `create_plan`, `document-code`, `feature`, `gh-issue`, `implement_plan`, `iterate_plan`, `manager`, `research_codebase`, `resume_handoff`, `review-pr`, `self-reviewed-feature-delivery`, `sessions`, `thoughts_init`, `validate_plan`, `worker`.
+- Agents: `codebase-analyzer`, `codebase-pattern-finder`, `documentation-researcher`, `review-docs`, `review-generic`, `review-performance`, `review-rails`, `review-tests-minitest`, `review-tests-rspec`, `review-ticket-delivery`, `thoughts-analyzer`, `web-search-researcher`.
+- Executables in `bin/` (`session-*`, `session2md`, `rpi-v2-spec-metadata`) and the SessionStart hook that lists them.
+
+#### Changed from upstream
+- Plugin and namespace renamed `rpi` → `rpi-v2` (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …), so it installs next to `rpi` 3.x.
+- Thoughts live in a plain `./thoughts/` directory per repository instead of a `~/thoughts` git repository with symlinks. `thoughts-sync`, `thoughts-status`, `thoughts-init-repo` and every sync step are removed; `thoughts_init` only creates `./thoughts/shared/{handoffs,plans,research,notes}` and leaves `.gitignore` alone.
+- `spec-metadata` moves to `bin/rpi-v2-spec-metadata`.
+
 ## [1.1.0] — 2026-04-21
 
 ### rails-testing-v8: 1.0.0 → 1.1.0 (minor)

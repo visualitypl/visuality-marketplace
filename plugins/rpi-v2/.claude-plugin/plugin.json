@@ -1,11 +1,13 @@
 {
-  "name": "rpi",
-  "version": "2.1.0",
-  "description": "RPI workflow: Research, Planning, Implementation. Context engineering system with structured agents and commands for AI-assisted development.",
+  "name": "rpi-v2",
+  "version": "1.0.0",
+  "description": "RPI workflow: Research, Planning, Implementation. Context engineering system with structured agents and commands for AI-assisted development. Port of hoblin's rpi 2.1.0 (hoblin/claude-ruby-marketplace@15b4371), the last version with create_plan, iterate_plan, implement_plan, validate_plan and commit; thoughts live in a plain ./thoughts/ directory per repository, without thoughts-sync.",
   "author": {
-    "name": "hoblin"
+    "name": "hoblin",
+    "url": "https://github.com/hoblin"
   },
-  "repository": "https://github.com/hoblin/claude-ruby-marketplace",
+  "homepage": "https://github.com/hoblin/claude-ruby-marketplace",
+  "repository": "https://github.com/visualitypl/visuality-marketplace",
   "license": "MIT",
   "keywords": [
     "context-engineering",

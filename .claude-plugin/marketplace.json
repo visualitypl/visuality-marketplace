@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Visuality's open marketplace of Claude Code plugins — skills, agents, commands, hooks and MCP servers for Ruby, Rails and AI tooling.",
-    "version": "1.0.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -39,6 +39,21 @@
       "license": "MIT",
       "keywords": ["ruby", "rails", "testing", "minitest", "fixtures", "rails-guides"],
       "category": "testing"
+    },
+    {
+      "name": "rpi-v2",
+      "source": "./plugins/rpi-v2",
+      "description": "RPI workflow (Research, Planning, Implementation): hoblin's rpi 2.1.0 with create_plan, iterate_plan, implement_plan, validate_plan and commit; plain ./thoughts/ per repository, no thoughts-sync.",
+      "version": "1.0.0",
+      "author": {
+        "name": "hoblin",
+        "url": "https://github.com/hoblin"
+      },
+      "homepage": "https://github.com/hoblin/claude-ruby-marketplace",
+      "repository": "https://github.com/visualitypl/visuality-marketplace",
+      "license": "MIT",
+      "keywords": ["context-engineering", "rpi-workflow", "research", "planning", "implementation", "handoffs"],
+      "category": "workflow"
     }
   ]
 }
