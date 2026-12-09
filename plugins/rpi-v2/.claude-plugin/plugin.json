@@ -1,0 +1,21 @@
+{
+  "name": "rpi-v2",
+  "version": "1.0.0",
+  "description": "RPI workflow: Research, Planning, Implementation. Context engineering system with structured agents and commands for AI-assisted development. Made by hoblin (https://github.com/hoblin/claude-ruby-marketplace); this is a port of hoblin's rpi 2.1.0 (commit 15b4371), the last version with create_plan, iterate_plan, implement_plan, validate_plan and commit, with thoughts in a plain ./thoughts/ directory per repository and no thoughts-sync. The workflow is adapted from HumanLayer's Advanced Context Engineering for Coding Agents (https://github.com/humanlayer/advanced-context-engineering-for-coding-agents).",
+  "author": {
+    "name": "hoblin",
+    "url": "https://github.com/hoblin"
+  },
+  "homepage": "https://github.com/hoblin/claude-ruby-marketplace",
+  "repository": "https://github.com/visualitypl/visuality-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "context-engineering",
+    "rpi-workflow",
+    "research",
+    "planning",
+    "implementation",
+    "handoffs",
+    "session-continuity"
+  ]
+}
