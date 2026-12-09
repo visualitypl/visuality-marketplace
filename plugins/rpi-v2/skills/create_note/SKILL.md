@@ -10,7 +10,7 @@ You are tasked with capturing content as a persistent note in the thoughts syste
 
 ### 1. Gather Metadata
 
-Run `spec-metadata` (in the PATH) to get date, time, git commit, branch, and repository name.
+Run `rpi-v2-spec-metadata` (in the PATH) to get date, time, git commit, branch, and repository name.
 
 ### 2. Filepath & Naming
 
@@ -30,7 +30,7 @@ Using the above conventions, write your document with the following YAML frontma
 ```markdown
 ---
 date: [Current date and time with timezone in ISO format]
-author: [Author name from spec-metadata]
+author: [User from rpi-v2-spec-metadata]
 git_commit: [Current commit hash]
 branch: [Current branch name]
 repository: [Repository name]
@@ -60,11 +60,9 @@ last_updated_by: [Author name]
 [Links to related notes, research, or plans in thoughts/ - if applicable, omit section if none]
 ```
 
-### 4. Sync and Present
+### 4. Present
 
-Run `thoughts-sync` to save the document.
-
-Once complete, respond with:
+Once the document is written, respond with:
 
 ```
 Note captured at: ./thoughts/shared/notes/YYYY-MM-DD/description.md

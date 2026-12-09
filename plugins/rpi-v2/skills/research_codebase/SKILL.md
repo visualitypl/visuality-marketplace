@@ -80,7 +80,7 @@ Then wait for the user's research query.
    - Answer the user's specific questions with concrete evidence
 
 5. **Gather metadata for the research document:**
-   - Run `spec-metadata` (in the PATH) to generate all relevant metadata
+   - Run `rpi-v2-spec-metadata` (in the PATH) to generate all relevant metadata
    - Filename: `./thoughts/shared/research/YYYY-MM-DD/ENG-XXXX-description.md`
      - Format: `YYYY-MM-DD/ENG-XXXX-description.md` where:
        - YYYY-MM-DD is today's date
@@ -96,7 +96,7 @@ Then wait for the user's research query.
      ```markdown
      ---
      date: [Current date and time with timezone in ISO format]
-     researcher: [Researcher name from thoughts status]
+     researcher: [User from rpi-v2-spec-metadata]
      git_commit: [Current commit hash]
      branch: [Current branch name]
      repository: [Repository name]
@@ -110,7 +110,7 @@ Then wait for the user's research query.
      # Research: [User's Question/Topic]
 
      **Date**: [Current date and time with timezone from step 4]
-     **Researcher**: [Researcher name from thoughts status]
+     **Researcher**: [User from rpi-v2-spec-metadata]
      **Git Commit**: [Current commit hash from step 4]
      **Branch**: [Current branch name from step 4]
      **Repository**: [Repository name]
@@ -158,8 +158,7 @@ Then wait for the user's research query.
      - Create permalinks: `https://github.com/{owner}/{repo}/blob/{commit}/{file}#L{line}`
    - Replace local file references with permalinks in the document
 
-8. **Sync and present findings:**
-   - Run `thoughts-sync` to sync the thoughts directory
+8. **Present findings:**
    - Present a concise summary of findings to the user
    - Include key file references for easy navigation
    - Ask if they have follow-up questions or need clarification
@@ -170,7 +169,7 @@ Then wait for the user's research query.
    - Add `last_updated_note: "Added follow-up research for [brief description]"` to frontmatter
    - Add a new section: `## Follow-up Research [timestamp]`
    - Spawn new sub-agents as needed for additional investigation
-   - Continue updating the document and syncing
+   - Continue updating the document
 
 ## Important notes:
 - Always use parallel Task agents to maximize efficiency and minimize context usage

@@ -4,7 +4,7 @@ description: Initialize thoughts system for current repository
 
 # Initialize Thoughts System
 
-Initialize the thoughts system for the current repository.
+Initialize the thoughts system for the current repository: a plain `./thoughts/` directory at the repository root, where the RPI workflow commands write their documents.
 
 ## Process
 
@@ -12,13 +12,8 @@ Initialize the thoughts system for the current repository.
 
 Run these checks and collect results:
 
-1. `~/thoughts` exists: `test -d "$HOME/thoughts"`
-2. `~/thoughts` is git repo: `test -d "$HOME/thoughts/.git"`
-3. `~/thoughts/global` structure exists: `test -d "$HOME/thoughts/global"`
-4. Scripts exist: `test -x "$HOME/thoughts/bin/thoughts-sync"`
-5. Scripts in PATH: `command -v thoughts-sync >/dev/null 2>&1`
-6. Current dir is git repo: `test -d ".git"`
-7. `./thoughts/shared` symlinked correctly: `test -L "./thoughts/shared" && readlink "./thoughts/shared" | grep -q "thoughts/repos/"`
+1. Current dir is git repo: `test -d ".git"`
+2. `./thoughts/shared` structure exists: `test -d "./thoughts/shared/handoffs" && test -d "./thoughts/shared/plans" && test -d "./thoughts/shared/research" && test -d "./thoughts/shared/notes"`
 
 ### Step 2: Report or Fix
 
@@ -26,9 +21,7 @@ Run these checks and collect results:
 ```
 Thoughts system ready. RPI workflow commands will now work correctly.
 
-- ~/thoughts: OK (with global/ structure)
-- Scripts: OK (in PATH)
-- Repository: OK (thoughts/shared → ~/thoughts/repos/{repo}/shared)
+- Repository: OK (thoughts/shared/{handoffs,plans,research,notes})
 ```
 
 **If any check fails:**
@@ -36,28 +29,9 @@ Build todo list of what needs fixing, present to user, wait for authorization.
 
 ### Step 3: Execute Fixes (after authorization)
 
-**If ~/thoughts missing:**
+**If `./thoughts/shared` structure missing:**
 ```bash
-mkdir -p "$HOME/thoughts/bin"
-mkdir -p "$HOME/thoughts/global/$(whoami)"
-mkdir -p "$HOME/thoughts/global/shared"
-mkdir -p "$HOME/thoughts/repos"
-git -C "$HOME/thoughts" init
-cp "${CLAUDE_PLUGIN_ROOT}/templates/thoughts-bin/"* "$HOME/thoughts/bin/"
-chmod +x "$HOME/thoughts/bin/"*
-```
-
-**If PATH not configured:**
-```bash
-RC_FILE="$HOME/.bashrc"
-[[ "$SHELL" == *"zsh"* ]] && RC_FILE="$HOME/.zshrc"
-echo 'export PATH="$HOME/thoughts/bin:$PATH"' >> "$RC_FILE"
-```
-Tell user to run `source ~/.zshrc` or restart terminal.
-
-**If current repo not initialized:**
-```bash
-"$HOME/thoughts/bin/thoughts-init-repo"
+mkdir -p ./thoughts/shared/handoffs ./thoughts/shared/plans ./thoughts/shared/research ./thoughts/shared/notes
 ```
 
 ### Step 4: Verify and Report
@@ -68,3 +42,4 @@ After fixes, re-run checks and report final status.
 
 - Never make changes without user authorization
 - If current directory is not a git repo, report error and stop
+- Do not touch `.gitignore`: whether `thoughts/` is committed with the code is the repository's own choice

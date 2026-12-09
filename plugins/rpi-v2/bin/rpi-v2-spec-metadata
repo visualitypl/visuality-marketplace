@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+case "${1:-}" in
+  -h|--help)
+    cat <<'TEXT'
+rpi-v2-spec-metadata — print the date, user and git details a thoughts document's frontmatter records
+
+Usage: rpi-v2-spec-metadata
+TEXT
+    exit 0
+    ;;
+esac
+
 # Collect metadata
 DATETIME_TZ=$(date '+%Y-%m-%d %H:%M:%S %Z')
 FILENAME_TS=$(date '+%Y-%m-%d_%H-%M-%S')
@@ -28,20 +39,11 @@ if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
   fi
 fi
 
-# Thoughts system status
-THOUGHTS_STATUS=""
-if command -v thoughts-status >/dev/null 2>&1; then
-  THOUGHTS_STATUS=$(thoughts-status 2>/dev/null | head -n 40)
-fi
-
 # Print metadata
 echo "Current Date/Time (TZ): $DATETIME_TZ"
+echo "User: $(whoami)"
 [ -n "$GIT_COMMIT" ] && echo "Current Git Commit Hash: $GIT_COMMIT"
 [ -n "$GIT_BRANCH" ] && echo "Current Branch Name: $GIT_BRANCH"
 [ -n "$REPO_NAME" ] && echo "Repository Name: $REPO_NAME"
 [ -n "$GITHUB_URL" ] && echo "GitHub URL: $GITHUB_URL"
 echo "Timestamp For Filename: $FILENAME_TS"
-if [ -n "$THOUGHTS_STATUS" ]; then
-  echo ""
-  echo "$THOUGHTS_STATUS"
-fi

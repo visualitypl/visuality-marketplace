@@ -2,6 +2,8 @@
 
 **R**esearch, **P**lanning, **I**mplementation - context engineering workflow for AI-assisted development.
 
+> **rpi-v2** is a port of [hoblin](https://github.com/hoblin)'s `rpi` plugin from [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace), as of rpi 2.1.0 (commit `15b4371`), the last version with `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`. It is MIT-licensed by hoblin (see [LICENSE](LICENSE)). Changes from upstream: the plugin is named `rpi-v2` (so it installs next to `rpi` 3.x without a clash), and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing.
+
 ## Philosophy
 
 This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents).
@@ -17,14 +19,14 @@ A bad line of code is just one bad line. A bad line in a **plan** creates hundre
 ## Installation
 
 ```bash
-claude plugin install rpi@claude-ruby-marketplace
+claude plugin install rpi-v2@visuality
 ```
 
-Then run `/rpi-v2:thoughts-init` to set up the thoughts system. The command will:
-1. Check if `~/thoughts/` exists and create it if needed
-2. Install helper scripts to `~/thoughts/bin/`
-3. Configure PATH (may require terminal restart)
-4. Initialize the current repository's thoughts symlinks
+Then run `/rpi-v2:thoughts_init` to set up the thoughts system. The command will:
+1. Check that the current directory is a git repository
+2. Create `./thoughts/shared/{handoffs,plans,research,notes}` if missing
+
+It leaves `.gitignore` alone: whether `thoughts/` is committed with the code is the repository's choice.
 
 ## The Workflow
 
@@ -50,7 +52,7 @@ SESSION 2: Iterate Plan (fresh context)
 /rpi-v2:iterate_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
   - Review ticket, parent task, sibling subtasks
   - Narrow scope to current task only
-  → Agent reads plan, updates it, runs thoughts-sync
+  → Agent reads plan, updates it
 ─────────────────────────────────────────────────────────────
                     📄 ARTIFACT: plan updated
 
@@ -60,7 +62,7 @@ SESSION 3: Iterate Plan again (fresh context)
 ─────────────────────────────────────────────────────────────
 /rpi-v2:iterate_plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
   - Wrong order of phases 5 and 6
-  → Agent fixes, syncs
+  → Agent fixes
 ─────────────────────────────────────────────────────────────
                     📄 ARTIFACT: plan refined and approved
 
@@ -130,30 +132,23 @@ rpi-v2/
 │   └── self-reviewed-feature-delivery/SKILL.md
 ├── bin/                       # Executables, on the agent's PATH
 │   ├── session-start … session-close
-│   └── session2md
+│   ├── session2md
+│   └── rpi-v2-spec-metadata   # Frontmatter metadata for thoughts documents
 ├── hooks/                     # SessionStart: lists the executables
-├── lib/                       # Code the executables share
-└── templates/                 # Setup templates
-    └── thoughts-bin/          # Scripts for ~/thoughts/bin/
+└── lib/                       # Code the executables share
 ```
 
 ## Thoughts Directory Structure
 
-The plugin expects a thoughts repository at `~/thoughts/` with this structure:
+The plugin writes to a plain `./thoughts/` directory at the root of each repository:
 
 ```
-~/thoughts/
-├── global/                        # Cross-repository content
-│   ├── {user}/                   # Personal cross-repo notes
-│   └── shared/                   # Team-shared cross-repo notes
-└── repos/                         # Per-repository thoughts
-    └── {repo-name}/
-        ├── {user}/               # Personal notes
-        └── shared/
-            ├── handoffs/         # Context transfer documents
-            ├── plans/            # Implementation plans
-            ├── research/         # Codebase research
-            └── notes/            # General notes
+./thoughts/
+└── shared/
+    ├── handoffs/         # Context transfer documents
+    ├── plans/            # Implementation plans
+    ├── research/         # Codebase research
+    └── notes/            # General notes
 ```
 
 ## Research Subagents
@@ -286,9 +281,9 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 - Rails as the reference: the shape of a contract, where volume belongs, which layer you document
 - The delete test, plus the anti-patterns that recur — reasoning narrated in a docstring, restating the line below, shortening when the answer is deletion
 
-**`/rpi-v2:thoughts-init`** - Initialize thoughts system for current repository
+**`/rpi-v2:thoughts_init`** - Initialize thoughts system for current repository
 
-- Diagnoses thoughts system state (~/thoughts, scripts, PATH, repo setup)
+- Diagnoses thoughts system state (git repository, `./thoughts/shared/` structure)
 - Reports "ready" if everything configured
 - Presents fixes needed and executes after authorization
 
@@ -311,6 +306,8 @@ The skills a software factory runs on: a manager session leads worker sessions, 
 On the agent's PATH while rpi-v2 is enabled, and runnable by hand. Each prints `--help`, whose first line says what the tool does: a SessionStart hook puts those lines into every session, and back after a compaction, so a new executable is listed on its own.
 
 `session2md` renders a session `.jsonl` as the conversation it was.
+
+`rpi-v2-spec-metadata` prints the date, user and git details that `research_codebase`, `create_note` and `create_handoff` record in a thoughts document's frontmatter.
 
 The rest let a manager session lead worker sessions in tmux: a tmux session per project, named after it, and a window per clone, named after the clone (`one`, `two`). A worker is addressed as `<project>:<clone>`, and runs as `<project>-<clone>`. Every answer says what happened, what happens next and what need not be done.
 

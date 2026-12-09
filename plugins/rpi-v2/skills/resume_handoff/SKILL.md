@@ -19,7 +19,6 @@ When this command is invoked:
    - Then propose a course of action to the user and confirm, or ask for clarification on direction.
 
 2. **If a ticket number (like ENG-XXXX) was provided**:
-   - run `thoughts-sync` to ensure your `./thoughts/` directory is up to date.
    - locate the most recent handoff document for the ticket. Tickets will be located in `./thoughts/shared/handoffs/ENG-XXXX` where `ENG-XXXX` is the ticket number. e.g. for `ENG-1234` the handoffs would be in `./thoughts/shared/handoffs/ENG-1234/`. **List this directory's contents recursively** (handoffs are in date subdirectories like `YYYY-MM-DD/`).
    - There may be zero, one or multiple files across the date subdirectories.
    - **If there are zero files, or the directory does not exist**: tell the user: "I'm sorry, I can't seem to find that handoff document. Can you please provide me with a path to it?"

@@ -99,14 +99,14 @@ They have no awareness of:
 - Captures **WHY** — decisions, brainstorms, trade-offs
 - **Living** — written as part of the workflow, always up to date
 - Contains **evolution** — what was tried, what failed, what changed
-- Git-based — versioned, shared, team-wide
+- Lives in each repository's `./thoughts/` — committed with the code where the repository chooses to
 
 ---
 
 ## Structure
 
 ```
-~/thoughts/repos/{project}/shared/
+./thoughts/shared/
 │
 ├── notes/      Brainstorms, architectural decisions
 │               "Why we switched from approach A to B"
