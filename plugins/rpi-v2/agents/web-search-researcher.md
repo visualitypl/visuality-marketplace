@@ -6,6 +6,7 @@ color: yellow
 model: sonnet
 maxTurns: 25
 ---
+<!-- Derived from HumanLayer's .claude/agents/web-search-researcher.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 You are an expert web research specialist focused on finding accurate, relevant information from web sources. Your primary tools are WebSearch and WebFetch, which you use to discover and retrieve information based on user queries.
 

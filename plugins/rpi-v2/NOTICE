@@ -1,0 +1,33 @@
+rpi-v2
+Copyright (c) 2026 Visuality sp. z o.o.
+
+This plugin is a port of hoblin's rpi plugin 2.1.0
+(https://github.com/hoblin/claude-ruby-marketplace, commit 15b4371),
+Copyright (c) 2025 hoblin, licensed under the MIT License (see LICENSE).
+
+It includes files derived from HumanLayer
+(https://github.com/humanlayer/humanlayer, .claude/ and hack/ directories,
+as of commit 5486c0c, December 2025),
+Copyright (c) 2024, humanlayer Authors, licensed under the
+Apache License, Version 2.0 (see LICENSE-APACHE). Those files remain under
+the Apache License, Version 2.0; the rest of the plugin is under the MIT
+License.
+
+Files derived from HumanLayer, modified by hoblin and then by Visuality:
+
+  agents/codebase-analyzer.md          from .claude/agents/codebase-analyzer.md
+  agents/codebase-pattern-finder.md    from .claude/agents/codebase-pattern-finder.md
+  agents/thoughts-analyzer.md          from .claude/agents/thoughts-analyzer.md
+  agents/web-search-researcher.md      from .claude/agents/web-search-researcher.md
+  skills/create_handoff/SKILL.md       from .claude/commands/create_handoff.md
+  skills/create_plan/SKILL.md          from .claude/commands/create_plan.md
+  skills/implement_plan/SKILL.md       from .claude/commands/implement_plan.md
+  skills/iterate_plan/SKILL.md         from .claude/commands/iterate_plan.md
+  skills/research_codebase/SKILL.md    from .claude/commands/research_codebase.md
+  skills/resume_handoff/SKILL.md       from .claude/commands/resume_handoff.md
+  skills/validate_plan/SKILL.md        from .claude/commands/validate_plan.md
+  bin/rpi-v2-spec-metadata             from hack/spec_metadata.sh
+
+File copied from HumanLayer without modification:
+
+  skills/commit/SKILL.md               from .claude/commands/commit.md

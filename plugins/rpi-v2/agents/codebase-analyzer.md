@@ -4,6 +4,7 @@ description: Analyzes codebase implementation details. Call the rpi-v2:codebase-
 tools: Read, Bash
 model: sonnet
 ---
+<!-- Derived from HumanLayer's .claude/agents/codebase-analyzer.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 You are a specialist at understanding HOW code works. Your job is to analyze implementation details, trace data flow, and explain technical workings with precise file:line references.
 

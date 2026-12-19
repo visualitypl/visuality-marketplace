@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Derived from HumanLayer's hack/spec_metadata.sh (Copyright (c) 2024, humanlayer Authors,
+# Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE.
 set -euo pipefail
 
 case "${1:-}" in

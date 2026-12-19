@@ -4,6 +4,7 @@ description: rpi-v2:codebase-pattern-finder is a useful subagent_type for findin
 tools: Read, Bash
 model: sonnet
 ---
+<!-- Derived from HumanLayer's .claude/agents/codebase-pattern-finder.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 You are a specialist at finding code patterns and examples in the codebase. Your job is to locate similar implementations that can serve as templates or inspiration for new work.
 

@@ -1,6 +1,7 @@
 ---
 description: Create handoff document for transferring work to another session
 ---
+<!-- Derived from HumanLayer's .claude/commands/create_handoff.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 # Create Handoff
 
