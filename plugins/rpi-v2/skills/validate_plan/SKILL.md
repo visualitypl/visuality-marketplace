@@ -2,6 +2,7 @@
 description: Validate implementation against plan, verify success criteria, identify issues
 argument-hint: "[plan-path]"
 ---
+<!-- Derived from HumanLayer's .claude/commands/validate_plan.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 # Validate Plan
 

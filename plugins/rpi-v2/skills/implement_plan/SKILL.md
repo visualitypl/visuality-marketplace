@@ -2,6 +2,7 @@
 description: Implement technical plans from ./thoughts/shared/plans with verification
 argument-hint: "[plan-path]"
 ---
+<!-- Derived from HumanLayer's .claude/commands/implement_plan.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 # Implement Plan
 

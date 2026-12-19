@@ -3,6 +3,7 @@ description: Iterate on existing implementation plans with thorough research and
 argument-hint: "[plan-path] [requested changes]"
 model: opus
 ---
+<!-- Derived from HumanLayer's .claude/commands/iterate_plan.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 # Iterate Implementation Plan
 

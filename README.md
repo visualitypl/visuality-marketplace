@@ -61,4 +61,12 @@ Visuality has been building with Rails since 2008. This marketplace is where we 
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Individual plugins may carry their own LICENSE files — check inside each `plugins/<name>/` folder.
+MIT. See [LICENSE](LICENSE).
+
+Individual plugins under `plugins/` may carry their own LICENSE files, which govern the content of that specific plugin. Currently every plugin does:
+
+| Plugin | License | Copyright holders |
+| :--- | :--- | :--- |
+| [`rails-testing-v8`](plugins/rails-testing-v8/LICENSE) | MIT | Visuality |
+| [`ruby-llm-v1`](plugins/ruby-llm-v1/LICENSE) | MIT | Paweł Strzałkowski |
+| [`rpi-v2`](plugins/rpi-v2/NOTICE) | MIT, with files under Apache-2.0 | hoblin (upstream author); humanlayer Authors for the files derived from HumanLayer, listed in its [NOTICE](plugins/rpi-v2/NOTICE) |

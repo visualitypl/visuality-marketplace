@@ -2,6 +2,7 @@
 description: Document codebase as-is with thoughts directory for historical context
 model: opus
 ---
+<!-- Derived from HumanLayer's .claude/commands/research_codebase.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 # Research Codebase
 

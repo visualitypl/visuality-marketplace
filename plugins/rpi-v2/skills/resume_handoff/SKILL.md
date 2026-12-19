@@ -2,6 +2,7 @@
 description: Resume work from handoff document with context analysis and validation
 argument-hint: "[handoff-path | ticket-id]"
 ---
+<!-- Derived from HumanLayer's .claude/commands/resume_handoff.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
 # Resume work from a handoff document
 

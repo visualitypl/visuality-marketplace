@@ -18,6 +18,24 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.2.1] — 2026-12-19
+
+### rpi-v2: 1.0.0 → 1.0.1 (patch)
+
+License compliance. Thirteen of the plugin's files come from [HumanLayer](https://github.com/humanlayer/humanlayer)'s `.claude/` and `hack/` directories, which are under the Apache License 2.0; upstream rpi ships them under MIT alone. No change in behavior.
+
+#### Added
+- `LICENSE-APACHE` (the Apache License 2.0) and `NOTICE`, which credits HumanLayer and lists the derived files.
+- A one-line notice in each derived file that hoblin and Visuality modified it. `skills/commit/SKILL.md` is HumanLayer's file unmodified and gets none.
+
+#### Changed
+- `license` in `plugin.json` and `marketplace.json`: `MIT` → `MIT AND Apache-2.0`.
+- The plugin README's license line names both licenses.
+
+### Marketplace
+
+- The root `LICENSE` is now the plain MIT text, so GitHub detects it. The note on per-plugin LICENSE files moved to the README's License section, which lists each plugin's license.
+
 ## [1.2.0] — 2026-12-10
 
 ### rpi-v2: 1.0.0 (initial)

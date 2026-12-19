@@ -6,7 +6,7 @@
 
 - **rpi is [hoblin](https://github.com/hoblin)'s work**, published in [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace). `rpi-v2` is a port of rpi 2.1.0, as of commit [`15b4371`](https://github.com/hoblin/claude-ruby-marketplace/tree/15b43715d7260261708ae4a00ca2c31704f8938f/plugins/rpi): the last version with `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`, which rpi 3.0 removed.
 - **It goes back to HumanLayer.** In hoblin's words: "This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)."
-- **License:** MIT, Copyright (c) 2025 hoblin. See [LICENSE](LICENSE), kept as upstream ships it.
+- **License:** MIT, Copyright (c) 2025 hoblin, see [LICENSE](LICENSE), kept as upstream ships it. Thirteen files (four agents, eight skills and `bin/rpi-v2-spec-metadata`) are derived from [HumanLayer](https://github.com/humanlayer/humanlayer)'s `.claude/` and `hack/` files and stay under the Apache License 2.0, Copyright (c) 2024, humanlayer Authors, see [LICENSE-APACHE](LICENSE-APACHE). [NOTICE](NOTICE) lists them.
 - **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing. Everything else is hoblin's 2.1.0 as it was.
 
 ## Philosophy
