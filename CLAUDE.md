@@ -72,13 +72,16 @@ When bumping, update three places in one commit: the changed plugin's `plugin.js
 plugins/<name>-vN/
 ├── .claude-plugin/
 │   └── plugin.json          # name, version, description, author, license
-├── LICENSE                  # if content license differs from marketplace-level MIT
+├── LICENSE                  # if the license or copyright holder differs from the marketplace's
+├── NOTICE, LICENSE-<SPDX>    # if the plugin includes third-party files under another license
 └── skills/<skill-name>/
     ├── SKILL.md             # frontmatter: name, description, <lib>_version
     └── references/*.md      # on-demand topic files linked from SKILL.md
 ```
 
 `plugin.json` `name` must match the folder name (`<name>-vN`). `SKILL.md` `name` is separate (no `-vN`).
+
+Third-party files keep their license. When a plugin copies or adapts files from another project, check that project's license at the commit you copy from. Don't rely on what an intermediate fork declares: `rpi-v2` came through hoblin's MIT repository, but 13 of its files are HumanLayer's Apache-2.0 work. Ship the other license as `LICENSE-<SPDX>` (e.g. `LICENSE-APACHE`). List the derived files and their sources in `NOTICE`, mark each modified file with a one-line notice, and set `license` in `plugin.json` and `marketplace.json` to an SPDX expression (`MIT AND Apache-2.0`).
 
 ## Test locally before pushing
 
