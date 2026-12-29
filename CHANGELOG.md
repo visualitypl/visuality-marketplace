@@ -18,6 +18,22 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.4.0] — 2026-12-30
+
+### rpi-v2: 1.1.0 → 1.2.0 (minor)
+
+An optional step for the flow, at two points: `research_codebase` → `create_plan` → [`review_domain plan`] → `iterate_plan` → `implement_plan` → `review_code` → [`review_domain branch`] → `implement_plan` on the conversion plan. The flow's other skills are unchanged.
+
+#### Added
+- `review_domain` skill (`/rpi-v2:review_domain plan <plan-path> [instructions]`, `/rpi-v2:review_domain branch [base-branch] [plan-path] [instructions]`), Visuality's own, under MIT. It reviews the shape of a domain and its names by one principle, intention-revealing names as in Eric Evans's Domain-Driven Design: a line that uses a name says what is going on when read once, without the source or a comment. It reads the project's own language first (glossary and domain docs, `CLAUDE.md`, the ticket, the existing code) and keeps it. Generic words (`Reader`, `Manager`, `Handler`, `Data`, …), words used as both a noun and a verb or for several concepts, and names that need a comment are flagged by rule; a class that can't be named clearly is checked for more than one responsibility, and a word doing many jobs for a missing module or namespace. The result is a name map grouped by impact, with a reason for each name. For the key concepts it offers two or three candidates, shown in use, with a recommendation, and asks the developer one plain-text question at a time; the rest it decides itself.
+  - On a plan, before code: it applies the names throughout the plan and adds a `Domain and names` section with the structure, the name map and naming rules for the names the plan doesn't list, which `implement_plan` then follows. It can be run again after `iterate_plan`.
+  - On a branch, against its base: it also covers the names invented during implementation, and writes a conversion plan under `thoughts/shared/plans/` in `create_plan`'s structure for `implement_plan` to run in a fresh session. The plan renames and moves only, one concept per phase, code-only renames first, with migrations and the names other systems or a language model depend on in phases of their own that state what has to be verified again.
+  - It writes only under `thoughts/`: it never changes code and never commits.
+- `skills/review_domain/references/intention-revealing-names.md`: the principle in one file that stands alone, so other skills can point to it.
+
+#### Changed
+- README: the optional step in the flow description and the workflow diagram, and the `review_domain` command.
+
 ## [1.3.0] — 2026-12-29
 
 ### rpi-v2: 1.0.1 → 1.1.0 (minor)

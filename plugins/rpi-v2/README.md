@@ -8,7 +8,7 @@
 - **It goes back to HumanLayer.** In hoblin's words: "This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)."
 - **License:** MIT, Copyright (c) 2025 hoblin, see [LICENSE](LICENSE), kept as upstream ships it. Thirteen files (four agents, eight skills and `bin/rpi-v2-spec-metadata`) are derived from [HumanLayer](https://github.com/humanlayer/humanlayer)'s `.claude/` and `hack/` files and stay under the Apache License 2.0, Copyright (c) 2024, humanlayer Authors, see [LICENSE-APACHE](LICENSE-APACHE). [NOTICE](NOTICE) lists them.
 - **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing.
-- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`. Everything else is hoblin's 2.1.0 as it was.
+- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`, and the `review_domain` skill, an optional review of the domain's shape and names on a plan or on a branch. Everything else is hoblin's 2.1.0 as it was.
 
 ## Philosophy
 
@@ -44,6 +44,17 @@ research_codebase → create_plan → iterate_plan → implement_plan → review
 
 `research_codebase` documents the code as it is today, when the area is new to you; `create_plan` and `iterate_plan` produce the plan you approve; `implement_plan` builds it phase by phase; `review_code` reviews the whole branch against its base, fixes what it finds and commits.
 
+One more step is optional and fits at two points: `review_domain`, a review of the domain's shape and its names against intention-revealing naming.
+
+```
+research_codebase → create_plan → [review_domain plan] → iterate_plan → implement_plan → review_code → [review_domain branch] → implement_plan on the conversion plan
+```
+
+- **On the plan**, before any code: it reviews the names the plan introduces and amends the plan with a `Domain and names` section, which `implement_plan` then follows. This is the cheap moment, since a name changes by editing a document. Run it again when `iterate_plan` adds new concepts.
+- **On the branch**, after `review_code`: it finds the names that were invented during implementation, which no plan shows, and writes a conversion plan. It never changes code. If you accept the plan, `implement_plan` runs it in a fresh session.
+
+The analysis deserves a session of its own, and a high reasoning effort pays off there. The conversion is mechanical: run it from the document in a fresh session at your usual effort, not in the session that did the analysis.
+
 The key insight: **you will start new sessions frequently**. Each session produces a document (plan, research, handoff) that captures refined understanding. The next session reads that document - no context is "transferred", just loaded fresh.
 
 ```
@@ -56,6 +67,18 @@ SESSION 1: Create Plan
   → Context full of research noise
 ─────────────────────────────────────────────────────────────
                     📄 ARTIFACT: plan file contains refined understanding
+
+/new ─────────────────────────────────────────────────────────
+
+OPTIONAL SESSION: Review Domain on the plan (fresh context)
+─────────────────────────────────────────────────────────────
+/rpi-v2:review_domain plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
+  → Agent reads the project's glossary, conventions and nearby code
+  → Agent reviews the names and the domain shape the plan introduces
+  → Agent shows candidates for the key names; you choose
+  → Agent renames throughout the plan, adds "Domain and names"
+─────────────────────────────────────────────────────────────
+                    📄 ARTIFACT: plan with decided names and naming rules
 
 /new ─────────────────────────────────────────────────────────
 
@@ -112,6 +135,23 @@ SESSION 6: Review Code (fresh context)
   → Agent reports each finding: fixed, or why not
   → You shape it further; agent follows up in new commits
 ─────────────────────────────────────────────────────────────
+
+/new ─────────────────────────────────────────────────────────
+
+OPTIONAL SESSION: Review Domain on the branch (fresh context)
+─────────────────────────────────────────────────────────────
+/rpi-v2:review_domain branch main ./thoughts/shared/plans/2026-01-06/MYX-123.md
+  → Agent reviews the names the branch added, planned or not
+  → Agent shows candidates for the key names; you choose
+  → Agent writes a conversion plan; no code changes
+─────────────────────────────────────────────────────────────
+                    📄 ARTIFACT: conversion plan, with the cost of each rename
+
+/new ─────────────────────────────────────────────────────────
+
+(if you accept it)
+/rpi-v2:implement_plan ./thoughts/shared/plans/2026-01-20/MYX-123-domain-names-conversion.md
+─────────────────────────────────────────────────────────────
 ```
 
 ### Why New Sessions?
@@ -143,6 +183,9 @@ rpi-v2/
 │   ├── implement_plan/SKILL.md
 │   ├── validate_plan/SKILL.md
 │   ├── review_code/SKILL.md
+│   ├── review_domain/
+│   │   ├── SKILL.md
+│   │   └── references/intention-revealing-names.md
 │   ├── research_codebase/SKILL.md
 │   ├── create_note/SKILL.md
 │   ├── create_handoff/SKILL.md
@@ -260,6 +303,17 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 - Interactive: after the report, the developer pushes back, picks up reported findings or points at areas, and the review continues
 - Runs the project's tests and linters, commits on top without rewriting history, never commits `thoughts/`, pushes nothing
 - Usage: `/rpi-v2:review_code [base-branch] [PR number] [plan-path] [instructions]`
+
+**`/rpi-v2:review_domain`** - Review the domain's shape and its names, on a plan or on a branch (optional step)
+
+- One principle, intention-revealing names as in Eric Evans's Domain-Driven Design: a line that uses a name says what is going on when read once, without the source or a comment. The principle is in [`skills/review_domain/references/intention-revealing-names.md`](skills/review_domain/references/intention-revealing-names.md)
+- Reads the project's own language first (glossary and domain docs, `CLAUDE.md`, the ticket, the existing code) and keeps it
+- Flags by rule: generic words (`Reader`, `Manager`, `Handler`, `Data`, …), words used as both a noun and a verb or for several concepts, names that need a comment. A class that can't be named clearly is checked for more than one responsibility; a word doing many jobs, for a missing module
+- Builds a name map grouped by impact, with a reason for each name. For the key concepts it offers two or three candidates, shown in use, with a recommendation, and asks you one plain-text question at a time. The rest it decides itself
+- `plan` mode: renames throughout the plan and adds a `Domain and names` section: the structure, the name map, and naming rules for the names the plan doesn't list
+- `branch` mode: reviews what the branch added to its base and writes a conversion plan under `thoughts/shared/plans/` for `implement_plan`: renames and moves only, code-only renames first, migrations and names that other systems or a language model depend on in phases of their own with the cost of verifying them again
+- Writes only under `thoughts/`: no code changes, no commits
+- Usage: `/rpi-v2:review_domain plan <plan-path> [instructions]` or `/rpi-v2:review_domain branch [base-branch] [plan-path] [instructions]`
 
 **`/rpi-v2:feature`** - One-shot feature implementation from branch to PR
 
