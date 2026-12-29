@@ -161,6 +161,7 @@ Recommended workflow:
 1. `/rpi-v2:implement_plan` - Execute the implementation
 2. `/rpi-v2:commit` - Create atomic commits for changes
 3. `/rpi-v2:validate_plan` - Verify implementation correctness
+4. `/rpi-v2:code_review` - Review the whole branch, fix findings and commit them
 
 The validation works best after commits are made, as it can analyze the git history to understand what was implemented.
 

@@ -86,4 +86,8 @@ If the plan has existing checkmarks:
 - Pick up from the first unchecked item
 - Verify previous work only if something seems off
 
+## When Every Phase Is Done
+
+The next step of the flow is `/rpi-v2:code_review`, in a fresh session: it reviews the whole branch against its base, fixes what it finds and commits.
+
 Remember: You're implementing a solution, not just checking boxes. Keep the end goal in mind and maintain forward momentum.
