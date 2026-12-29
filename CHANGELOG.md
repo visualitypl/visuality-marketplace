@@ -18,6 +18,26 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.4.0] — 2026-12-30
+
+### rpi-v2: 1.1.0 → 1.2.0 (minor)
+
+An optional step for the flow, at two points: `research_codebase` → `create_plan` → [`review_domain_language plan`] → `iterate_plan` → `implement_plan` → `review_code` → [`review_domain_language branch`] → `implement_plan` on the change plan.
+
+#### Added
+- `review_domain_language` skill (`/rpi-v2:review_domain_language plan <plan-path> [instructions]`, `/rpi-v2:review_domain_language branch [base-branch] [plan-path] [instructions]`, `/rpi-v2:review_domain_language <change-plan-path> [what to reconsider]`), Visuality's own, under MIT. It makes sure one change, a plan or the branch that implements it, has not disturbed the project's domain language. Its scope is that one change; it is not an audit of an application's domain model.
+  - It learns the language the project already speaks, mostly from the code around the change, and checks every name the change introduces against it: a new word for something the project already names, a project word given a second meaning, an existing name whose meaning the change has shifted, a kind of thing named against the project's pattern.
+  - It judges each name by one principle, intention-revealing names as in Eric Evans's Domain-Driven Design: a line that uses a name says what is going on when read once, without the source or a comment. Generic words (`Reader`, `Manager`, `Handler`, `Data`, …), words used as both a noun and a verb or for several concepts, and names that need a comment are flagged by rule; a new class that can't be named clearly may have more than one responsibility, and a word doing many jobs may want a module or namespace.
+  - It is a conversation with the developer and never runs without one: it shows the change's vocabulary beside the project's, offers two or three candidates for a name, each in a line of use, with a recommendation and, on a branch, what each costs, in plain text and one topic at a time. The developer steers, brings their own names and decides.
+  - It writes only when the developer says so, and only under `thoughts/`: it never changes code and never commits. On a plan, it applies the names throughout the plan and adds a `Domain and names` section: how the change fits the project's language, the name map, and naming rules for the names the plan doesn't list. On a branch, which also covers the names invented during implementation, it writes a change plan under `thoughts/shared/plans/` in `create_plan`'s structure for `implement_plan` to run in a fresh session, always a plan however small: renames and moves only, one concept per phase, code-only renames first, with migrations and the names other systems or a language model depend on in phases of their own that state what has to be verified again.
+  - Either document can be reopened with the skill in a fresh session: it reads what was decided, what was left undecided and what has changed since, and updates the document in place.
+- `skills/review_domain_language/references/intention-revealing-names.md`: the principle in one file that stands alone, so other skills can point to it.
+
+#### Changed
+- `implement_plan` follows the plan's `Domain and names` section and the principle file for the names a plan doesn't list.
+- `create_plan` and `review_code` mention `review_domain_language` as a possible next step. `iterate_plan` is unchanged.
+- README: the optional step in the flow description and the workflow diagram, and the `review_domain_language` command.
+
 ## [1.3.0] — 2026-12-29
 
 ### rpi-v2: 1.0.1 → 1.1.0 (minor)

@@ -8,7 +8,7 @@
 - **It goes back to HumanLayer.** In hoblin's words: "This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)."
 - **License:** MIT, Copyright (c) 2025 hoblin, see [LICENSE](LICENSE), kept as upstream ships it. Thirteen files (four agents, eight skills and `bin/rpi-v2-spec-metadata`) are derived from [HumanLayer](https://github.com/humanlayer/humanlayer)'s `.claude/` and `hack/` files and stay under the Apache License 2.0, Copyright (c) 2024, humanlayer Authors, see [LICENSE-APACHE](LICENSE-APACHE). [NOTICE](NOTICE) lists them.
 - **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing.
-- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`. Everything else is hoblin's 2.1.0 as it was.
+- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`, and the `review_domain_language` skill, an optional conversation that makes sure a plan or a branch has not disturbed the project's domain language. `implement_plan`, `create_plan` and `review_code` point to it. Everything else is hoblin's 2.1.0 as it was.
 
 ## Philosophy
 
@@ -44,6 +44,19 @@ research_codebase → create_plan → iterate_plan → implement_plan → review
 
 `research_codebase` documents the code as it is today, when the area is new to you; `create_plan` and `iterate_plan` produce the plan you approve; `implement_plan` builds it phase by phase; `review_code` reviews the whole branch against its base, fixes what it finds and commits.
 
+One more step is optional and fits at two points: `review_domain_language`. It makes sure one change has not disturbed the project's domain language: that the names it introduces fit the language the project already speaks, and that each of them reveals its intention.
+
+```
+research_codebase → create_plan → [review_domain_language plan] → iterate_plan → implement_plan → review_code → [review_domain_language branch] → implement_plan on the change plan
+```
+
+- **On the plan**, before any code: the cheap moment, since a name changes by editing a document. The result is the plan itself, amended with a `Domain and names` section, which `implement_plan` then follows.
+- **On the branch**, after `review_code`: it covers the names that were invented during implementation, which no plan shows. The result is a change plan. It never changes code; `implement_plan` runs the change plan in a fresh session.
+
+It is a conversation, not a report. The agent lays the change's vocabulary beside the project's, offers candidates and says what each choice costs; you think, steer and decide, and it writes only when you say so. Either document can be reopened later with the same skill.
+
+The conversation deserves a session of its own, and a high reasoning effort pays off there. Carrying out a change plan is mechanical: run it in a fresh session at your usual effort, not in the session that held the conversation.
+
 The key insight: **you will start new sessions frequently**. Each session produces a document (plan, research, handoff) that captures refined understanding. The next session reads that document - no context is "transferred", just loaded fresh.
 
 ```
@@ -56,6 +69,19 @@ SESSION 1: Create Plan
   → Context full of research noise
 ─────────────────────────────────────────────────────────────
                     📄 ARTIFACT: plan file contains refined understanding
+
+/new ─────────────────────────────────────────────────────────
+
+OPTIONAL SESSION: Review Domain Language on the plan (fresh context)
+─────────────────────────────────────────────────────────────
+/rpi-v2:review_domain_language plan ./thoughts/shared/plans/2026-01-06/MYX-123.md
+  → Agent learns the language the project already speaks
+  → Agent shows the plan's vocabulary beside it
+  → You talk the names through; agent offers candidates
+  → You say "amend the plan"; agent renames throughout,
+    adds "Domain and names"
+─────────────────────────────────────────────────────────────
+                    📄 ARTIFACT: plan with decided names and naming rules
 
 /new ─────────────────────────────────────────────────────────
 
@@ -112,6 +138,28 @@ SESSION 6: Review Code (fresh context)
   → Agent reports each finding: fixed, or why not
   → You shape it further; agent follows up in new commits
 ─────────────────────────────────────────────────────────────
+
+/new ─────────────────────────────────────────────────────────
+
+OPTIONAL SESSION: Review Domain Language on the branch (fresh context)
+─────────────────────────────────────────────────────────────
+/rpi-v2:review_domain_language branch main ./thoughts/shared/plans/2026-01-06/MYX-123.md
+  → Agent reviews the names the branch added, planned or not,
+    against the project's language
+  → You talk them through; agent offers candidates and costs
+  → You say "write the plan"; agent writes a change plan
+  → No code changes
+─────────────────────────────────────────────────────────────
+                    📄 ARTIFACT: change plan, with the cost of each rename
+
+/new ─────────────────────────────────────────────────────────
+
+(to reconsider it later)
+/rpi-v2:review_domain_language ./thoughts/shared/plans/2026-01-20/MYX-123-domain-language-changes.md
+
+(to carry it out)
+/rpi-v2:implement_plan ./thoughts/shared/plans/2026-01-20/MYX-123-domain-language-changes.md
+─────────────────────────────────────────────────────────────
 ```
 
 ### Why New Sessions?
@@ -143,6 +191,9 @@ rpi-v2/
 │   ├── implement_plan/SKILL.md
 │   ├── validate_plan/SKILL.md
 │   ├── review_code/SKILL.md
+│   ├── review_domain_language/
+│   │   ├── SKILL.md
+│   │   └── references/intention-revealing-names.md
 │   ├── research_codebase/SKILL.md
 │   ├── create_note/SKILL.md
 │   ├── create_handoff/SKILL.md
@@ -260,6 +311,19 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 - Interactive: after the report, the developer pushes back, picks up reported findings or points at areas, and the review continues
 - Runs the project's tests and linters, commits on top without rewriting history, never commits `thoughts/`, pushes nothing
 - Usage: `/rpi-v2:review_code [base-branch] [PR number] [plan-path] [instructions]`
+
+**`/rpi-v2:review_domain_language`** - Make sure a plan or a branch has not disturbed the project's domain language (optional step)
+
+- Scope: one change, a plan or the branch that implements it. Not an audit of the application's domain model: existing names are what the change is measured against
+- Learns the language the project already speaks, mostly from the code around the change, and checks every name the change introduces against it: a new word for something the project already names, a project word given a second meaning, an existing name whose meaning the change has shifted, a kind of thing named against the project's pattern
+- Judges each name by one principle, intention-revealing names as in Eric Evans's Domain-Driven Design: a line that uses a name says what is going on when read once, without the source or a comment. The principle is in [`skills/review_domain_language/references/intention-revealing-names.md`](skills/review_domain_language/references/intention-revealing-names.md), and `implement_plan` follows it for the names a plan doesn't list
+- Flags by rule: generic words (`Reader`, `Manager`, `Handler`, `Data`, …), words used as both a noun and a verb or for several concepts, names that need a comment. A new class that can't be named clearly may have more than one responsibility; a word doing many jobs may want a module
+- A conversation: it shows the change's vocabulary beside the project's, offers two or three candidates for a name, each in a line of use, with a recommendation and, on a branch, what each costs. You steer, bring your own names and decide. Plain-text questions, one topic at a time
+- Writes only when you say so, and only under `thoughts/`: no code changes, no commits
+  - `plan`: renames throughout the plan and adds a `Domain and names` section: how the change fits the project's language, the name map, and naming rules for the names the plan doesn't list
+  - `branch`: a change plan under `thoughts/shared/plans/` for `implement_plan`, always a plan however small: renames and moves only, code-only renames first, migrations and names that other systems or a language model depend on in phases of their own with the cost of verifying them again
+- Come back to a saved document in a fresh session: run `plan <plan-path>` again on an amended plan, or pass the change plan's path. It reads what was decided, what was left undecided and what has changed since, and updates the document in place
+- Usage: `/rpi-v2:review_domain_language plan <plan-path> [instructions]`, `/rpi-v2:review_domain_language branch [base-branch] [plan-path] [instructions]`, `/rpi-v2:review_domain_language <change-plan-path> [what to reconsider]`
 
 **`/rpi-v2:feature`** - One-shot feature implementation from branch to PR
 

@@ -18,6 +18,7 @@ When given a plan path:
 - Think deeply about how the pieces fit together
 - Create a todo list to track your progress
 - Start implementing if you understand what needs to be done
+- For every name the plan doesn't give you (helpers, locals, partials, scopes, jobs), follow the plan's `Domain and names` section when it has one, and the principle in [intention-revealing names](../review_domain_language/references/intention-revealing-names.md), a file of this plugin, relative to this skill's folder
 
 If no plan path provided, ask for one.
 
