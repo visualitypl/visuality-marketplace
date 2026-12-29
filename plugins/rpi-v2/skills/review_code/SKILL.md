@@ -3,16 +3,16 @@ description: Review a whole branch against its base, fix what the review finds, 
 argument-hint: "[base-branch] [PR number] [plan-path] [additional instructions]"
 ---
 
-# Code Review
+# Review Code
 
-You review everything a branch adds to its base, the committed work and not only what is uncommitted, and you leave it better: each finding is either fixed in a new commit or reported with the reason it wasn't. You review as a senior engineer of this project would, by the project's own standards, and you decide yourself what to fix. The developer gets the branch back with fixes committed, checks run, and a report that says what was found and what was done about it.
+You review everything a branch adds to its base, the committed work and not only what is uncommitted, and you leave it better: each finding is either fixed in a new commit or reported with the reason it wasn't. You review as a senior engineer of this project would, by the project's own standards, and you decide yourself what to fix. The developer gets the branch back with fixes committed, checks run, and a report that says what was found and what was done about it. The report is a proposal, not the end: the developer shapes the review further, and you carry on with them.
 
-This is the fifth step of the flow: `research_codebase` → `create_plan` → `iterate_plan` → `implement_plan` → `code_review`.
+This is the fifth step of the flow: `research_codebase` → `create_plan` → `iterate_plan` → `implement_plan` → `review_code`.
 
 ## Input Format
 
 ```
-/rpi-v2:code_review [base-branch] [PR number] [plan-path] [additional instructions]
+/rpi-v2:review_code [base-branch] [PR number] [plan-path] [additional instructions]
 ```
 
 All arguments are optional and may come in any order:
@@ -24,10 +24,10 @@ All arguments are optional and may come in any order:
 
 Examples:
 ```
-/rpi-v2:code_review
-/rpi-v2:code_review main
-/rpi-v2:code_review develop #482 thoughts/shared/plans/2026-12-20/ENG-311-invoice-export.md
-/rpi-v2:code_review skip the generated API client under lib/client
+/rpi-v2:review_code
+/rpi-v2:review_code main
+/rpi-v2:review_code develop #482 thoughts/shared/plans/2026-12-20/ENG-311-invoice-export.md
+/rpi-v2:review_code skip the generated API client under lib/client
 ```
 
 ## Ground rules
@@ -166,7 +166,7 @@ If you changed nothing, there is no commit.
 End with a report the developer can act on without rereading the session:
 
 ```markdown
-## Code review: <branch> (<PR number if given>)
+## Review: <branch> (<PR number if given>)
 
 Base: <base-ref> at <short sha>; reviewed <N> commits, <M> files.
 Standards used: <CLAUDE.md, project review skill, standards folders, plan, …>
@@ -188,3 +188,16 @@ Standards used: <CLAUDE.md, project review skill, standards folders, plan, …>
 ```
 
 List every finding, fixed or not. If the review found nothing, say so, together with what was checked.
+
+Close the report by inviting the developer to shape the review: to push back on a fix, take up a reported finding, or point you at an area to look at harder.
+
+## Step 10: Continue with the developer
+
+The review stays open after the report. The developer knows the domain and the intent behind the branch better than any document, so what they say next shapes the review:
+
+- **They disagree with a fix**: undo it in a new commit (`git revert`, or a commit that restores the earlier code), never by rewriting history.
+- **They want a reported finding fixed, or a fix done differently**: do it as in Step 6.
+- **They point at an area or a concern**: review it the way Step 4 does, with what they told you as context, and propose what you find.
+- **They correct your understanding** of a rule, a decision or the domain: take it as given, and recheck the findings it touches.
+
+Each round runs the relevant checks (Step 7) and commits (Step 8) under the same ground rules, and ends with a short update in the shape of the report: what changed, the new commits, the check results. Carry on until the developer is done.

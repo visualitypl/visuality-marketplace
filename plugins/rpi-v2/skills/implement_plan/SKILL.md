@@ -88,6 +88,6 @@ If the plan has existing checkmarks:
 
 ## When Every Phase Is Done
 
-The next step of the flow is `/rpi-v2:code_review`, in a fresh session: it reviews the whole branch against its base, fixes what it finds and commits.
+The next step of the flow is `/rpi-v2:review_code`, in a fresh session: it reviews the whole branch against its base, fixes what it finds and commits.
 
 Remember: You're implementing a solution, not just checking boxes. Keep the end goal in mind and maintain forward momentum.
