@@ -34,6 +34,7 @@ Examples:
 
 These hold through every step, whatever a project skill or document says.
 
+- **No attribution to Claude.** Commits are the developer's: no `Co-Authored-By` lines, no "Generated with Claude" or other Claude or model signature in commit messages.
 - **Only new commits on top.** Never amend, reword, squash, rebase, cherry-pick onto, or otherwise rewrite an existing commit, and never force anything.
 - **Uncommitted work is the developer's.** Never run `git reset --hard`, `git checkout -- <path>`, `git restore`, `git clean`, `git stash`, or anything else that discards or hides uncommitted changes. Stage only the paths you changed, by name; never `git add -A`, `git add .` or `git commit -a`.
 - **Never commit `thoughts/`.** Read it, never stage it.
@@ -61,15 +62,18 @@ These hold through every step, whatever a project skill or document says.
 
 ## Step 2: Load the project's standards
 
-Read these before reading the diff, so you judge it by the project's rules and not only your own. Read each one in full.
+The review's job is to check that the change fits the way **this** project builds software, so its practices come first and general best practice fills only the gaps. Projects keep them in many places, often not where you'd look first. Search for all of these before reading the diff, and read each one you find in full.
 
-- **Agent instructions**: `CLAUDE.md` and `CLAUDE.local.md` at the root and in every directory the branch touches, and `AGENTS.md` or similar if present.
+- **Agent instructions**: `CLAUDE.md` and `CLAUDE.local.md` at the root and in every directory the branch touches, the files they import or link to, rule files under `.claude/rules/`, and the instructions written for other agents: `AGENTS.md`, `.github/copilot-instructions.md`, `.cursor/rules/`, `.cursorrules`, `.windsurfrules` and the like.
 - **The project's own review skills**: look under `.claude/skills/` for skills about review, standards or conventions (for example a `rails-code-review`). When one exists, its standards, checklists and severity rules replace the generic ones below. This skill keeps control of the workflow: the ground rules, fix-or-report, when to ask, how to commit and the report stay as written here, even where the project skill describes another process (posting to GitHub, pushing, asking about every finding).
-- **Standards and contribution docs**: folders such as `agent-os/standards/`, `docs/standards/`, `docs/conventions/`; `CONTRIBUTING.md`; a pull request template under `.github/`.
+- **Other skills that carry practices**: the rest of `.claude/skills/`, and the skills this session offers from plugins, when they cover the stack or the area the branch touches (a testing skill, a framework or library reference, a documentation skill). Load the ones that apply; their rules are standards for the parts of the change they cover.
+- **Standards and contribution docs**: folders such as `agent-os/standards/`, `docs/standards/`, `docs/conventions/`, `docs/guides/`; architecture decision records (`docs/adr/`, `docs/decisions/`); a style guide; `CONTRIBUTING.md`; a pull request template under `.github/`; the parts of `README` and `docs/` about how code is written here.
 - **Linter and formatter configs** in the repository (whatever the stack uses: `.rubocop.yml`, `eslint.config.*`, `.eslintrc*`, `biome.json`, `.prettierrc*`, `pyproject.toml`, `ruff.toml`, `.golangci.yml`, `.editorconfig`, …). They tell you what the tools already enforce, so the review spends its attention elsewhere.
 - **How the project checks itself**: the test, lint and build commands in `CLAUDE.md`, `README`, `CONTRIBUTING.md`, `Makefile`, `package.json` scripts, `bin/` or `script/`, and the CI workflow files. Note the commands for Step 7.
 - **Commit conventions**: read `git log` on the base for message style, and look for a CI-skip marker convention (for example `[skip_ci]` on every commit of a push except the last) in the docs or the history.
 - **What the branch is meant to do**: the plan, research or ticket from the arguments. If none was given, search `thoughts/` for the ticket ID or topic in the branch name and in the commit messages, and read what you find in full. A plan's decisions, the wording it approved and the values it chose are the developer's decisions: Step 5 treats them differently.
+
+Not every practice is written down. Where the documents are silent, the code is the standard: the established patterns in the project's existing code (Step 3 compares the change with them). When something points to standards you can't reach (a wiki, a shared style guide, another repository) or the project seems to have none, say so in the report and ask the developer where they live before judging the change by your own taste.
 
 Detect the stack from what is there (manifest files, lockfiles, directory layout), not from assumptions. Framework-specific checks apply only to frameworks the project actually uses.
 
@@ -169,7 +173,7 @@ End with a report the developer can act on without rereading the session:
 ## Review: <branch> (<PR number if given>)
 
 Base: <base-ref> at <short sha>; reviewed <N> commits, <M> files.
-Standards used: <CLAUDE.md, project review skill, standards folders, plan, …>
+Standards used: <CLAUDE.md, project review skill, other skills, standards folders, plan, …>; not found or out of reach: <…>
 
 ### Findings
 - [major] `path/to/file.ext:42` <what is wrong> — **fixed** in <short sha>

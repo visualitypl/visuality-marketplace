@@ -254,7 +254,7 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 **`/rpi-v2:review_code`** - Review a whole branch, fix what it finds, commit (the flow's last step)
 
 - Reviews everything since the merge-base with the base branch (given, or detected), committed work included
-- Loads the project's standards first: `CLAUDE.md`, the project's own review skills under `.claude/skills/`, standards folders, linter configs, and the plan the branch implements
+- Loads the project's own practices first, wherever they live: `CLAUDE.md` and other agents' rule files, the project's review skills and other skills covering the stack, standards folders and ADRs, linter configs, the plan the branch implements; where nothing is written, the existing code's patterns
 - Checks correctness, security and data exposure, the project's conventions, tests, and delivery against the plan; stack-neutral
 - Fixes each finding or reports it with a reason; asks only when a fix would change the developer's own decision
 - Interactive: after the report, the developer pushes back, picks up reported findings or points at areas, and the review continues
