@@ -2,7 +2,6 @@
 name: thoughts-analyzer
 description: Extracts decisions and actionable insights from project history documents. Plans in thoughts/ contain problems, solutions, and reasoning - but mixed with exploration noise. Returns: what was decided, why, constraints identified, and whether conclusions are still valid. Filters noise, returns only high-value information.
 tools: Read, Bash
-model: sonnet
 ---
 <!-- Derived from HumanLayer's .claude/agents/thoughts-analyzer.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 
