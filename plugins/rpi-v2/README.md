@@ -7,7 +7,8 @@
 - **rpi is [hoblin](https://github.com/hoblin)'s work**, published in [hoblin/claude-ruby-marketplace](https://github.com/hoblin/claude-ruby-marketplace). `rpi-v2` is a port of rpi 2.1.0, as of commit [`15b4371`](https://github.com/hoblin/claude-ruby-marketplace/tree/15b43715d7260261708ae4a00ca2c31704f8938f/plugins/rpi): the last version with `create_plan`, `iterate_plan`, `implement_plan`, `validate_plan` and `commit`, which rpi 3.0 removed.
 - **It goes back to HumanLayer.** In hoblin's words: "This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)."
 - **License:** MIT, Copyright (c) 2025 hoblin, see [LICENSE](LICENSE), kept as upstream ships it. Thirteen files (four agents, eight skills and `bin/rpi-v2-spec-metadata`) are derived from [HumanLayer](https://github.com/humanlayer/humanlayer)'s `.claude/` and `hack/` files and stay under the Apache License 2.0, Copyright (c) 2024, humanlayer Authors, see [LICENSE-APACHE](LICENSE-APACHE). [NOTICE](NOTICE) lists them.
-- **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing. Everything else is hoblin's 2.1.0 as it was.
+- **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing.
+- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`. Everything else is hoblin's 2.1.0 as it was.
 
 ## Philosophy
 
@@ -34,6 +35,14 @@ Then run `/rpi-v2:thoughts_init` to set up the thoughts system. The command will
 It leaves `.gitignore` alone: whether `thoughts/` is committed with the code is the repository's choice.
 
 ## The Workflow
+
+The flow has five steps, each a skill you run in its own session:
+
+```
+research_codebase → create_plan → iterate_plan → implement_plan → review_code
+```
+
+`research_codebase` documents the code as it is today, when the area is new to you; `create_plan` and `iterate_plan` produce the plan you approve; `implement_plan` builds it phase by phase; `review_code` reviews the whole branch against its base, fixes what it finds and commits.
 
 The key insight: **you will start new sessions frequently**. Each session produces a document (plan, research, handoff) that captures refined understanding. The next session reads that document - no context is "transferred", just loaded fresh.
 
@@ -90,6 +99,19 @@ SESSION 5: Continue Implementation (fresh context)
   Phase 1 done, continue with phases 2 and 3
   → Agent reads plan, sees phase 1 ✓, continues
 ─────────────────────────────────────────────────────────────
+                    📄 ARTIFACT: commits on the feature branch
+
+/new ─────────────────────────────────────────────────────────
+
+SESSION 6: Review Code (fresh context)
+─────────────────────────────────────────────────────────────
+/rpi-v2:review_code main ./thoughts/shared/plans/2026-01-06/MYX-123.md
+  → Agent loads the project's standards and review skills
+  → Agent reviews every commit since the merge-base with main
+  → Agent fixes findings, runs the checks, commits on top
+  → Agent reports each finding: fixed, or why not
+  → You shape it further; agent follows up in new commits
+─────────────────────────────────────────────────────────────
 ```
 
 ### Why New Sessions?
@@ -120,6 +142,7 @@ rpi-v2/
 │   ├── iterate_plan/SKILL.md
 │   ├── implement_plan/SKILL.md
 │   ├── validate_plan/SKILL.md
+│   ├── review_code/SKILL.md
 │   ├── research_codebase/SKILL.md
 │   ├── create_note/SKILL.md
 │   ├── create_handoff/SKILL.md
@@ -228,6 +251,16 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 - Documents pass/fail status
 - Identifies deviations from plan
 
+**`/rpi-v2:review_code`** - Review a whole branch, fix what it finds, commit (the flow's last step)
+
+- Reviews everything since the merge-base with the base branch (given, or detected), committed work included
+- Loads the project's own practices first, wherever they live: `CLAUDE.md` and other agents' rule files, the project's review skills and other skills covering the stack, standards folders and ADRs, linter configs, the plan the branch implements; where nothing is written, the existing code's patterns
+- Checks correctness, security and data exposure, the project's conventions, tests, and delivery against the plan; stack-neutral
+- Fixes each finding or reports it with a reason; asks only when a fix would change the developer's own decision
+- Interactive: after the report, the developer pushes back, picks up reported findings or points at areas, and the review continues
+- Runs the project's tests and linters, commits on top without rewriting history, never commits `thoughts/`, pushes nothing
+- Usage: `/rpi-v2:review_code [base-branch] [PR number] [plan-path] [instructions]`
+
 **`/rpi-v2:feature`** - One-shot feature implementation from branch to PR
 
 - Gathers historical context via `rpi-v2:thoughts-analyzer`
@@ -320,7 +353,7 @@ The rest let a manager session lead worker sessions in tmux: a tmux session per 
 
 | Executable | Does |
 |------------|------|
-| `session-start <project>:<clone> <dir> [claude flags…]` | Finds or creates the window, the agent and a fresh session in `<dir>`; refuses an agent that is working or asking. Starts `claude --permission-mode=bypassPermissions --remote-control <name> --model opus -n <name>`; extra flags pass through, e.g. `--resume <session-id>` |
+| `session-start <project>:<clone> <dir> [claude flags…]` | Finds or creates the window, the agent and a fresh session in `<dir>`; refuses an agent that is working or asking. Starts `claude --permission-mode=bypassPermissions --remote-control <name> -n <name>`; extra flags pass through, e.g. `--resume <session-id>` |
 | `session-send <project>:<clone> <text>` | Types into the input box and presses Enter, as the worker's human would; text on stdin works too |
 | `session-list [project]` | Each session: working or idle and for how long, model, context size, last ask, latest step |
 | `session-peek <project>:<clone>` | The screen now (current action, input box, dialog, status line) and the conversation since the last ask |

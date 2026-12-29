@@ -12,7 +12,7 @@ USAGE = <<~TEXT
   Starts a Claude Code session in tmux window <clone> of tmux session <project>,
   running in <dir>, named <project>-<clone>:
 
-    claude --permission-mode=bypassPermissions --remote-control <name> --model opus -n <name> [claude flags…]
+    claude --permission-mode=bypassPermissions --remote-control <name> -n <name> [claude flags…]
 
   Finds or creates each part: a missing window is created, an empty one gets an
   agent, and an idle agent is closed and a fresh one started, unless its session
@@ -62,7 +62,7 @@ end
 pane = window.pane!
 Sessions.fail!("#{target}: the window runs #{pane.command}, not a shell, so Claude Code was not started. #{done.join(" ")}") unless pane.shell?
 
-command = ["claude", "--permission-mode=bypassPermissions", "--remote-control", target.name, "--model", "opus", "-n", target.name, *flags]
+command = ["claude", "--permission-mode=bypassPermissions", "--remote-control", target.name, "-n", target.name, *flags]
 window.keys("-l", "cd #{Shellwords.escape(dir)} && #{Shellwords.join(command)}")
 window.keys("Enter")
 

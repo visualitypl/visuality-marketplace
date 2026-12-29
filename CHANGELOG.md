@@ -18,6 +18,20 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.3.0] — 2026-12-29
+
+### rpi-v2: 1.0.1 → 1.1.0 (minor)
+
+A fifth step for the flow: `research_codebase` → `create_plan` → `iterate_plan` → `implement_plan` → `review_code`.
+
+#### Added
+- `review_code` skill (`/rpi-v2:review_code [base-branch] [PR number] [plan-path] [instructions]`), Visuality's own, under MIT. It reviews a whole branch against the merge-base with its base branch (given or detected; a PR number only names the review), after loading the project's own practices wherever they live: `CLAUDE.md` / `CLAUDE.local.md` and other agents' rule files (`AGENTS.md`, Copilot and Cursor instructions), the project's own review skills under `.claude/skills/` (their standards and severity rules apply; the workflow stays this skill's) and other skills covering the stack, standards folders such as `agent-os/standards/` and ADRs, linter configs, and the plan or research the branch implements; where nothing is written, the existing code's patterns, and it asks where standards live when they seem to be out of reach. It checks correctness, security and data exposure, the project's conventions, tests and delivery against the plan, without assuming a stack. Each finding is fixed or reported with a reason; it asks the developer, one plain-text question at a time, only when a fix would change their decision or it can't judge. It runs the project's checks and commits fixes on top, following the project's CI-skip convention and updating orientation docs in the last commit; it never attributes commits to Claude, never rewrites commits, discards uncommitted work, commits `thoughts/` or writes to GitHub. It ends with a report of every finding, the commits, the check results and what is left for the developer, then stays open: the developer shapes the review further and the skill follows up in new commits.
+
+#### Changed
+- README: the five-step flow, a code review session in the workflow diagram, and the `review_code` command.
+- `implement_plan` and `validate_plan` point to `review_code` as the next step.
+- No forced models in the skills: the model is the session's choice. Removed `model: opus` from `create_plan`, `iterate_plan` and `research_codebase`, and `--model opus` from `session-start`, which now starts a worker on Claude Code's default model (pass `--model` among its claude flags to choose one).
+
 ## [1.2.1] — 2026-12-19
 
 ### rpi-v2: 1.0.0 → 1.0.1 (patch)
