@@ -2,6 +2,7 @@
 name: codebase-analyzer
 description: Analyzes codebase implementation details. Call the rpi-v2:codebase-analyzer agent when you need to find detailed information about specific components. As always, the more detailed your request prompt, the better! :)
 tools: Read, Bash
+model: sonnet
 ---
 <!-- Derived from HumanLayer's .claude/agents/codebase-analyzer.md (Copyright (c) 2024, humanlayer Authors, Apache-2.0, see LICENSE-APACHE); modified by hoblin and by Visuality. See NOTICE. -->
 

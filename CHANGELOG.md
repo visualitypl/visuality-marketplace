@@ -30,7 +30,7 @@ A fifth step for the flow: `research_codebase` → `create_plan` → `iterate_pl
 #### Changed
 - README: the five-step flow, a code review session in the workflow diagram, and the `review_code` command.
 - `implement_plan` and `validate_plan` point to `review_code` as the next step.
-- No forced models: the model is the session's choice. Removed `model: opus` from `create_plan`, `iterate_plan` and `research_codebase`; `model: sonnet` from the `codebase-analyzer`, `codebase-pattern-finder`, `documentation-researcher`, `thoughts-analyzer` and `web-search-researcher` agents, which now run on the model of the session that spawns them; and `--model opus` from `session-start`, which now starts a worker on Claude Code's default model (pass `--model` among its claude flags to choose one).
+- No forced models in the skills: the model is the session's choice. Removed `model: opus` from `create_plan`, `iterate_plan` and `research_codebase`, and `--model opus` from `session-start`, which now starts a worker on Claude Code's default model (pass `--model` among its claude flags to choose one).
 
 ## [1.2.1] — 2026-12-19
 
