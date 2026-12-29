@@ -308,6 +308,8 @@ After structure approval:
 
 3. **Continue refining** until the user is satisfied
 
+4. **Mention a possible next step**: `/rpi-v2:review_domain_language plan <plan-path>`, in a fresh session, checks the names the plan introduces against the project's domain language before any code carries them
+
 ## Important Guidelines
 
 1. **Be Skeptical**:

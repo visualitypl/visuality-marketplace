@@ -1,6 +1,6 @@
 # Intention-revealing names
 
-The principle `review_domain` reviews by. It stands alone, so any skill that chooses or judges names can point here.
+The principle `review_domain_language` judges a name by. It stands alone, so any skill that chooses or judges names can point here.
 
 ## The principle
 
@@ -75,7 +75,7 @@ Say in one sentence what the class or method does. If the sentence needs "and" o
 
 ## What the principle doesn't override
 
-- **The project's language.** What the project's glossary, its domain documents and the business call a thing is its name, even where you would have chosen another word. New names extend that language and stay consistent with it. When the business speaks another language than the code, the project's translation of each term is part of the language too.
+- **The project's language.** What the project's glossary, its domain documents and the business call a thing is its name, even where you would have chosen another word. New names extend that language and stay consistent with it.
 - **Conventions of the framework and the project.** Suffixes such as `Controller`, `Job`, `Mailer` or `Policy`, or a project's own `…Service` or `…Query`, are convention and stay. The part in front of the suffix still has to say the purpose.
 - **Technical code gets technical names**, as specific as domain names: `CsvBankStatementParser`, not `Parser`.
 - **A rename has a cost.** Before code exists it is close to nothing; afterwards every layer that carries the name pays. A new name has to make the reader's work easier by more than the change costs. "I would have named it differently" is not a reason.

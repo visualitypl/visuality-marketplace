@@ -193,7 +193,7 @@ Standards used: <CLAUDE.md, project review skill, other skills, standards folder
 
 List every finding, fixed or not. If the review found nothing, say so, together with what was checked.
 
-Close the report by inviting the developer to shape the review: to push back on a fix, take up a reported finding, or point you at an area to look at harder.
+Close the report by inviting the developer to shape the review: to push back on a fix, take up a reported finding, or point you at an area to look at harder. Mention a possible next step as well: `/rpi-v2:review_domain_language branch`, in a fresh session, checks the names the branch introduced against the project's domain language.
 
 ## Step 10: Continue with the developer
 

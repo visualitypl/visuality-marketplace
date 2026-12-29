@@ -43,7 +43,7 @@
     {
       "name": "rpi-v2",
       "source": "./plugins/rpi-v2",
-      "description": "RPI workflow (Research, Planning, Implementation) by hoblin, adapted from HumanLayer's Advanced Context Engineering for Coding Agents: a port of hoblin's rpi 2.1.0 with create_plan, iterate_plan, implement_plan, validate_plan and commit, plus a generic review_code step and a review_domain step for the domain's shape and names; plain ./thoughts/ per repository, no thoughts-sync.",
+      "description": "RPI workflow (Research, Planning, Implementation) by hoblin, adapted from HumanLayer's Advanced Context Engineering for Coding Agents: a port of hoblin's rpi 2.1.0 with create_plan, iterate_plan, implement_plan, validate_plan and commit, plus a generic review_code step and a review_domain_language step that keeps a change consistent with the project's domain language; plain ./thoughts/ per repository, no thoughts-sync.",
       "version": "1.2.0",
       "author": {
         "name": "hoblin",
@@ -52,7 +52,7 @@
       "homepage": "https://github.com/hoblin/claude-ruby-marketplace",
       "repository": "https://github.com/visualitypl/visuality-marketplace",
       "license": "MIT AND Apache-2.0",
-      "keywords": ["context-engineering", "rpi-workflow", "research", "planning", "implementation", "handoffs", "code-review", "domain-naming"],
+      "keywords": ["context-engineering", "rpi-workflow", "research", "planning", "implementation", "handoffs", "code-review", "domain-language"],
       "category": "workflow"
     }
   ]
