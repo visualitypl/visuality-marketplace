@@ -89,6 +89,8 @@ If the user's feedback requires understanding new code patterns or validating as
 
 ### Step 3: Present Understanding and Approach
 
+When the change adds or changes phases and sets names (classes, modules, methods, predicates, tables, columns, files), first read [intention-revealing names](../review_domain_language/references/intention-revealing-names.md), a file of this plugin, relative to this skill's folder: every name you set follows that file, the language the project already speaks, and the plan's `Domain and names` section when it has one.
+
 Before making changes, confirm your understanding:
 
 ```

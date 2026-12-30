@@ -18,6 +18,21 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.5.0] — 2026-12-30
+
+### rpi-v2: 1.2.0 → 1.3.0 (minor)
+
+Changes from the first real runs of `review_domain_language` and `review_code`.
+
+#### Changed
+- `review_domain_language` starts from the whole picture, never from a single term. It opens with one complete proposal: the target structure of the change as a tree of folders and files, the classes and modules in them under the names it proposes, with the basics of their API, marked where it differs from the change as it stands; then the key names in use, the names a tree doesn't show, one line of reason per change (on a branch, its cost) and the choices that could go another way. The developer says what makes sense in the whole. A single name is discussed, with candidates, only when the developer picks it out. The `Structure` part of the `Domain and names` section and of the change plan is that tree.
+- `skills/review_domain_language/references/intention-revealing-names.md`: two more weaknesses are flagged by rule, so five in all.
+  - Negative names (`not_classified?`, `invisible?`, `unexpected`): the code soon asks the opposite and reads `!not_classified?`. A name states the positive side (`classified?`, `visible?`, `expected`) and the caller negates it; the other side, when the code needs it as a thing of its own, gets a word for what it is (`awaiting_classification`).
+  - Presentation words in domain names (`page`, `screen`, `view`, `widget`, …): a class of the domain or of processing doesn't borrow them. They stay where the class really is presentation, or where the word is the business's own thing.
+- `create_plan` reads the principle file before it presents design options, and every name the plan sets follows it and the project's language: a plan sets the names the code will carry. `iterate_plan` does the same when it adds or changes phases and sets names, and also follows the plan's `Domain and names` section when it has one. `implement_plan` reads it before writing code, for the names the plan doesn't list. This reverses 1.2.0, which kept the principle out of `create_plan` and left `iterate_plan` unchanged.
+- `review_code` notes the clock at step boundaries, with `date` in front of commands it runs anyway, so a timing breakdown is measured when the developer asks for one. The report carries no timings unless asked.
+- README: the whole-picture opening in the flow description, the workflow diagram and the `review_domain_language` command; the naming principle in `create_plan`, `iterate_plan` and `implement_plan`; the clock in `review_code`.
+
 ## [1.4.0] — 2026-12-30
 
 ### rpi-v2: 1.1.0 → 1.2.0 (minor)
