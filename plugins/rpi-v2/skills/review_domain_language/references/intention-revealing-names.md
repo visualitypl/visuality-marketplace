@@ -1,6 +1,6 @@
 # Intention-revealing names
 
-The principle `review_domain_language` judges a name by, and the one `create_plan` and `implement_plan` choose names by. It stands alone, so any skill that chooses or judges names can point here.
+The principle `review_domain_language` judges a name by, and the one `create_plan`, `iterate_plan` and `implement_plan` choose names by. It stands alone, so any skill that chooses or judges names can point here.
 
 ## The principle
 

@@ -8,7 +8,7 @@
 - **It goes back to HumanLayer.** In hoblin's words: "This workflow is adapted from HumanLayer's [Advanced Context Engineering for Coding Agents](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents)."
 - **License:** MIT, Copyright (c) 2025 hoblin, see [LICENSE](LICENSE), kept as upstream ships it. Thirteen files (four agents, eight skills and `bin/rpi-v2-spec-metadata`) are derived from [HumanLayer](https://github.com/humanlayer/humanlayer)'s `.claude/` and `hack/` files and stay under the Apache License 2.0, Copyright (c) 2024, humanlayer Authors, see [LICENSE-APACHE](LICENSE-APACHE). [NOTICE](NOTICE) lists them.
 - **What the port changes:** the plugin is named `rpi-v2`, so its commands and agents (`/rpi-v2:create_plan`, `rpi-v2:codebase-analyzer`, …) never clash with rpi 3.x's `rpi:` ones; and the thoughts system is a plain `./thoughts/` directory in each repository, with no `~/thoughts` repository and no syncing.
-- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`, and the `review_domain_language` skill, an optional conversation that makes sure a plan or a branch has not disturbed the project's domain language. `create_plan` and `implement_plan` choose names by its principle file, and `create_plan` and `review_code` mention it as a possible next step. Everything else is hoblin's 2.1.0 as it was.
+- **What Visuality adds:** the `review_code` skill, the flow's last step after `implement_plan`, and the `review_domain_language` skill, an optional conversation that makes sure a plan or a branch has not disturbed the project's domain language. `create_plan`, `iterate_plan` and `implement_plan` choose names by its principle file, and `create_plan` and `review_code` mention it as a possible next step. Everything else is hoblin's 2.1.0 as it was.
 
 ## Philosophy
 
@@ -289,6 +289,7 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 - Focused, precise updates to existing plans
 - Confirms understanding before making changes
 - Only researches what's necessary for specific changes
+- Chooses the names it sets, when it adds or changes phases, by the same naming principle as `create_plan`
 
 ### Implementation
 
@@ -321,7 +322,7 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 
 - Scope: one change, a plan or the branch that implements it. Not an audit of the application's domain model: existing names are what the change is measured against
 - Learns the language the project already speaks, mostly from the code around the change, and checks every name the change introduces against it: a new word for something the project already names, a project word given a second meaning, an existing name whose meaning the change has shifted, a kind of thing named against the project's pattern
-- Judges each name by one principle, intention-revealing names as in Eric Evans's Domain-Driven Design: a line that uses a name says what is going on when read once, without the source or a comment. The principle is in [`skills/review_domain_language/references/intention-revealing-names.md`](skills/review_domain_language/references/intention-revealing-names.md), and `create_plan` and `implement_plan` choose names by it
+- Judges each name by one principle, intention-revealing names as in Eric Evans's Domain-Driven Design: a line that uses a name says what is going on when read once, without the source or a comment. The principle is in [`skills/review_domain_language/references/intention-revealing-names.md`](skills/review_domain_language/references/intention-revealing-names.md), and `create_plan`, `iterate_plan` and `implement_plan` choose names by it
 - Flags by rule: generic words (`Reader`, `Manager`, `Handler`, `Data`, …), words used as both a noun and a verb or for several concepts, names that need a comment, negative names (`not_classified?`, soon used as `!not_classified?`; state `classified?`), and presentation words (`page`, `screen`, `view`, `widget`) in a class that isn't presentation. A new class that can't be named clearly may have more than one responsibility; a word doing many jobs may want a module
 - A conversation that starts from the whole picture: it opens with one complete proposal, the target structure as a tree of folders and classes under the names it would give them, with the basics of their API, beside the project's language, and on a branch what each change costs. You say what makes sense, bring your own names and decide. A single name is discussed, with two or three candidates in a line of use, when you pick it out. Plain-text questions
 - Writes only when you say so, and only under `thoughts/`: no code changes, no commits
