@@ -124,7 +124,9 @@ After getting initial clarifications:
 
 4. **Wait for ALL sub-tasks to complete** before proceeding
 
-5. **Present findings and design options**:
+5. **Read the naming principle before you name anything**: [intention-revealing names](../review_domain_language/references/intention-revealing-names.md), a file of this plugin, relative to this skill's folder. The plan sets the names the code will carry (classes, modules, methods, predicates, tables, columns, files), and they carry through the implementation. Every name the plan sets, from the design options on, follows that file and the language the project already speaks.
+
+6. **Present findings and design options**:
    ```
    Based on my research, here's what I found:
 

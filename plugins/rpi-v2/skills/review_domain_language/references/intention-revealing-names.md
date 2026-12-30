@@ -1,6 +1,6 @@
 # Intention-revealing names
 
-The principle `review_domain_language` judges a name by. It stands alone, so any skill that chooses or judges names can point here.
+The principle `review_domain_language` judges a name by, and the one `create_plan` and `implement_plan` choose names by. It stands alone, so any skill that chooses or judges names can point here.
 
 ## The principle
 
@@ -35,13 +35,17 @@ Names are also judged together. The names of a feature are one vocabulary: the s
 
 ## Weaknesses that recur
 
-These come back again and again, most of all in code a model wrote. The first three are flagged by rule: a flagged name is either renamed or kept with a stated reason, never passed over.
+These come back again and again, most of all in code a model wrote. The first five are flagged by rule: a flagged name is either renamed or kept with a stated reason, never passed over.
 
 **Vague names.** A word that names a role and no purpose. A class called `Reader` means everything and nothing: what is read, why, who reads it, what for? The same goes for `Manager`, `Handler`, `Processor`, `Helper`, `Util`, `Wrapper`, `Data`, `Info`, `Item`, `Object`, `Base`, `Common`, a `Service` with no purpose in its name, and for the verbs `process`, `handle`, `manage`, `run`, `perform`, `execute` and `do` when nothing around them says what happens.
 
 **Overloaded words.** One word that carries several meanings. Example: `cut` used as a noun and as a verb, in three forms: the thing (`cuts`), the action (`cut`), the state (`cut?`, `cut_at`). No line with the word in it can be read without checking which one is meant. Many business words are both a noun and a verb (`order`, `charge`, `refund`, `import`, `report`, `match`, `schedule`), so the flag doesn't mean "rename": it means decide what the word is here, once, give its other uses their own words, and check that each line reads one way only. An overloaded word is often a concept that wants a module of its own, with the parts inside named for what each does.
 
 **Names that need a comment.** If a comment, a look at the body or a question to the author is what makes the name clear, the name is missing what the comment says. This covers abbreviations, a flag whose true side isn't obvious, `type`, `kind`, `status`, `state` and `mode` with no subject, numbered names (`step2`), and `new`, `old`, `current`, `temp` and `legacy` with nothing to anchor them.
+
+**Negative names.** A name that says what something is not: `not_classified?`, `invisible?`, `unexpected`, `non_member`, `without_access`. A negative name doesn't stay alone. Sooner or later the code asks the opposite question, and the line reads `!not_classified?` or `unless invisible?`: a double negation the reader has to work out every time. State the positive side (`classified?`, `visible?`, `expected`) and let the caller negate it once, in the line that needs it (`unless classified?`). When the code needs the other side as a thing of its own (a scope, a state value, a branch of the business), give it a word for what it is, not for what it lacks: `awaiting_classification`, not `not_classified` or `unclassified`; `overdue`, not `not_paid_on_time`. A negation hides in a prefix (`un-`, `in-`, `non-`, `dis-`) as well as in `not_`, `no_` and `without_`.
+
+**Presentation words in domain names.** `page`, `screen`, `view`, `widget`, `tab`, `modal`, `card`, `panel` and the like name how something is shown, not what it is. A class in the domain or in processing (a model, a query, a calculation, a job, a policy) that borrows one is named after one of its uses. `ReportPage`, for the class that computes a report's totals, says where the totals appear today and nothing about what they are, and it reads wrong on the day they also go into an export or an email. Name what it is or does in the business: `ReportTotals`. The words stay where presentation really is the job (a view, a component, a presenter, a view helper, pagination), and where the word is the business's own thing, as `Page` is in a content management system.
 
 Also look for:
 
@@ -53,9 +57,9 @@ Also look for:
 
 ## What each kind of name has to say
 
-- **Class or module**: what it is in the business, or what it does and to what. A role suffix is not a purpose.
+- **Class or module**: what it is in the business, or what it does and to what. A role suffix is not a purpose, and neither is the place where it is shown.
 - **Method**: its effect and purpose, not its means: a verb, its object and, where it matters, the condition or the other party (`refund_remaining_balance_to(customer)`).
-- **Predicate, policy rule**: a statement that is true or false as read (`overdue?`, `cancellable_by?(user)`), with no negation in the name.
+- **Predicate, policy rule**: a statement that is true or false as read, stated positively (`overdue?`, `visible_to?(member)`, `cancellable_by?(user)`). The caller negates it; the name never does.
 - **Attribute, column**: what the value is, with its unit, moment or party: `cancelled_at`, `approved_by`, `weight_in_grams`.
 - **Collection, scope, query**: which ones: `invoices.awaiting_payment`.
 - **Event**: what happened, in the past tense. **Job, command**: what it does.

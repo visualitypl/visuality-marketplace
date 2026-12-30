@@ -1,5 +1,5 @@
 ---
-description: Make sure one change, a plan before code or a finished branch, has not disturbed the project's domain language and names things so that they reveal their intention. A conversation with the developer. It shows the names the change introduces beside the language the project already has, finds new words for existing concepts, existing words given a second meaning, vague names, overloaded words and classes that can't be named because they do too much, offers candidates and lets the developer steer. When the developer says so, it amends the plan, or writes a change plan for implement_plan; it never changes code. Use when asked to review the naming, the domain language or the ubiquitous language of a plan or a branch, or to come back to a saved domain language change plan. Not for a general code review (review_code), a pull request review (review-pr), or an audit of a whole application's domain model.
+description: Make sure one change, a plan before code or a finished branch, has not disturbed the project's domain language and names things so that they reveal their intention. A conversation with the developer. It opens with one complete proposal, the target structure of the change as a tree of folders and classes under the names it would give them, beside the language the project already has, and the developer steers from the whole picture. It finds new words for existing concepts, existing words given a second meaning, vague names, overloaded words, negative names, presentation words in domain names and classes that can't be named because they do too much. When the developer says so, it amends the plan, or writes a change plan for implement_plan; it never changes code. Use when asked to review the naming, the domain language or the ubiquitous language of a plan or a branch, or to come back to a saved domain language change plan. Not for a general code review (review_code), a pull request review (review-pr), or an audit of a whole application's domain model.
 argument-hint: "plan <plan-path> | branch [base-branch] [plan-path] | <change-plan-path> [additional instructions]"
 ---
 
@@ -7,7 +7,7 @@ argument-hint: "plan <plan-path> | branch [base-branch] [plan-path] | <change-pl
 
 You make sure that one change, a plan or the branch that implements it, has not disturbed the project's domain language. Two things are checked: that the names the change introduces fit the language the project already speaks, and that each of them reveals its intention, so a line that uses it says what is going on when read once, without the source or a comment.
 
-You work for the developer, and the work is a conversation. You bring what they can't see at a glance: the vocabulary of the change laid out beside the project's, the places where the two disagree, the names that say too little, candidates for better ones, what each choice would cost. The developer thinks, steers and decides. Naming a domain is creative work; your part is to feed it, not to finish it for them.
+You work for the developer, and the work is a conversation. You bring what they can't see at a glance: the whole of the change as it would look with its names put right, a tree of its folders and classes laid out beside the project's language, the places where the two disagree, the names that say too little, what each choice would cost. The developer looks at the whole, steers and decides. Naming a domain is creative work; your part is to feed it, not to finish it for them.
 
 A document is where that conversation ends, and you write it only when the developer says so. Given a plan, the document is the plan itself, amended. Given a branch, it is a change plan that `implement_plan` can run in a fresh session. You never change code.
 
@@ -51,12 +51,13 @@ Examples:
 These hold through every step, in every mode.
 
 - **It is a conversation with the developer.** You never run this on your own. With nobody there to talk to, say that this skill needs the developer and stop.
+- **The whole picture first.** You open with one complete proposal (Step 5): the target structure of the change, every folder and class in it, under the names you would give them. Never open by asking which name to start with, and never walk the developer through the names one at a time. A single name is discussed when the developer picks it out.
 - **Nothing is written until the developer says so** ("write the plan", "amend it" or the like). Until then everything lives in the conversation.
 - **You write documents, never code.** The only files you create or change are under `thoughts/`: the plan you were given, or a change plan. No source file, test, migration or project document changes. On a branch the result is always a plan, however small the change: you don't make the renames yourself. If the developer asks you to, say that it belongs to `/rpi-v2:implement_plan` in a fresh session.
 - **No git writes.** No staging, no commit, no branch change, nothing to a remote, no fetch. Read the repository as it is.
 - **The project's language comes first.** Where the change and the project disagree, the change gives way, unless the developer decides otherwise.
 - **The names are the developer's.** Say what you think plainly, and take their decision.
-- **Questions go in plain text**, one topic at a time, never through a question dialog or menu.
+- **Questions go in plain text**, never through a question dialog or menu.
 - **One change.** An existing name that breaks the principle on its own is not a finding. An existing name matters where the change collides with it, builds on it or changes what it means.
 
 ## Step 1: Establish what is under review
@@ -121,11 +122,13 @@ For a branch, read the whole diff (`git diff $BASE..HEAD`) and every changed fil
 - **A concept the project already has, built again under another name.**
 - **A kind of thing named against the project's pattern**, or placed in a namespace that owns something else.
 
-**Each name on its own.** Apply the read-once test from the reference to a line that uses the name, not to its definition. Three weaknesses are flagged by rule; a flagged name is raised with the developer, or kept with a reason you state, never passed over:
+**Each name on its own.** Apply the read-once test from the reference to a line that uses the name, not to its definition. Five weaknesses are flagged by rule; a flagged name is raised with the developer, or kept with a reason you state, never passed over:
 
 - **Generic words**: `Reader`, `Manager`, `Handler`, `Processor`, `Helper`, `Data`, `Info`, a `Service` with no purpose, and the others the reference lists.
 - **Overloaded words**: a word used as both a noun and a verb, in several forms, or for more than one concept.
 - **Names that need a comment**, the body or the author to be understood.
+- **Negative names**: a predicate, method, scope or value that says what something is not (`not_classified?`, `invisible?`, `unexpected`). It ends up negated again (`!not_classified?`). The proposal states the positive side.
+- **Presentation words in domain names**: `page`, `screen`, `view`, `widget` and the like in a class of the domain or of processing (`ReportPage` for the class that computes a report's totals). They stay only where the class really is presentation.
 
 The reference lists more to look for.
 
@@ -143,30 +146,47 @@ The reference lists more to look for.
 - **An external contract**: who consumes the name, and what they have to change.
 - **A name a language model sees**: which schemas and prompts carry it, and what was measured or tuned with the old name and has to be measured again (evaluations, accuracy figures, recorded responses). This is often the most expensive part.
 
-Then drop what doesn't survive a second look. A proposed name has to make a reader's work easier by more than the change costs. A convention of the framework or the project stays. Technical code with accurate technical names is fine. If nothing is left, say so, say what you checked, and ask whether the developer sees something you didn't.
+Then drop what doesn't survive a second look. A proposed name has to make a reader's work easier by more than the change costs. A convention of the framework or the project stays. Technical code with accurate technical names is fine. If nothing is left, Step 5 still shows the structure, as it is.
 
-## Step 5: Open the conversation
+For each finding that is left, settle on the name or the structure you would propose, and keep the alternatives you considered: Step 5 shows your choice, and Step 6 may need the others.
 
-Show the developer what you see, short enough to read in a minute or two. This is an opening, not a verdict.
+## Step 5: Propose the whole
 
-1. **The vocabulary of the change, in use**: its key concepts in a few lines of code that use them together, as they are now.
-2. **Where it meets the project's language**: what fits, and each place where it doesn't, with the existing name beside the new one.
-3. **The names that say too little**, the most important first, each with what a reader can't tell from it.
-4. **Where you would start**: the one or two choices the rest depends on.
+Open with one complete proposal: the change as it would look with the review applied. The developer looks at the whole and says what makes sense, so show the whole: not a list of findings, and not a question about where to begin. It is a proposal. Nothing in it is decided until the developer says so.
 
-Group what you show by impact: the key concepts the change's language rests on, then names that cross a boundary, then the public interface, then internal names. The smaller names can wait as a short list.
+1. **The target structure**, as a tree: every folder and file the change adds or touches, and the classes and modules in them, under the names you propose. Under a class, the basics of its API where they help to judge it: the public methods, predicates and scopes, each with a few words on what it returns or does. Mark what differs from the change as it stands (`was …`, `new`, `moved from …`); what has no mark stays as it is. Existing classes the change builds on appear only as context, marked `existing`.
 
-Then let the developer choose where to go.
+   ```
+   app/models/
+   ├── subscription.rb                  Subscription (existing)
+   └── subscriptions/                   new namespace, was the prefix subscription_
+       ├── renewal.rb                   Subscriptions::Renewal           was SubscriptionRenewalData
+       │     paid?                      was not_paid?
+       │     charge_to(payment_method)  was process
+       └── renewal_schedule.rb          Subscriptions::RenewalSchedule   was RenewalManager
+             next_renewal_on            was next_date
+   app/jobs/subscriptions/
+   └── charge_due_renewals_job.rb       Subscriptions::ChargeDueRenewalsJob   was RenewalJob
+   ```
+
+2. **The key names in use**: a few lines of code that use them together, as proposed, to be read once.
+3. **The names a tree doesn't show**: tables and columns, enum and state values, routes, translation keys, API fields, the names a language model sees, and the internal names worth changing (private methods, helpers, locals). A short table: as it is, as proposed.
+4. **Why**, one line per change, the most important first: where the change left the project's language, with the existing name beside the new one; which names said too little, and what a reader couldn't tell from them; what the structure gains. On a branch, what each change costs.
+5. **Where you weren't sure**: the choices that could go another way. The tree carries your choice; name the alternative, and what would decide between them.
+
+Completeness comes before brevity: show the whole tree even when it is long, and keep the notes around it to a line each. When the review found nothing to change, show the structure as it is, say what you checked, and ask whether the developer sees something you didn't.
+
+Then ask one thing: what in this picture makes sense, and what doesn't.
 
 ## Step 6: Talk it through
 
-- **One topic at a time.** For a name: the background in a sentence or two, two or three candidates, each in a line of use beside the project names it will live with, on a branch what each costs, and your recommendation with its reason. Then wait.
-- **Follow the developer's lead.** They may bring a name of their own, reject every candidate, ask for more, question the concept or the structure, or say a finding doesn't matter. Work with what they give you. Check their name against the project's language for collisions and overloading, say what you find, and then it is theirs.
-- **Help them think; don't press.** When they hesitate, don't repeat your recommendation. Offer another angle: read the candidates in a different line of use, ask what the people in the business call it, show the name beside the existing ones, say what each name would rule out.
+- **Work on the whole.** The developer reacts to the picture: takes parts of it, strikes others, moves a class, questions a concept or the structure. Apply what they say across the proposal, and show the part of the tree it changed.
 - **The names are one vocabulary.** When one changes, rework the names that depend on it and show the affected lines again.
-- **Structure is their decision.** A new module or namespace, or a class split, is proposed with what it would look like in use, never assumed.
-- **Smaller names go faster.** Offer the public and internal names as short lists with one proposal each. The developer can accept a list as it is or pick any name out of it to discuss.
-- **Keep the state.** Know what is decided and what is open, and show the whole vocabulary again when it has changed enough that the first picture is out of date.
+- **A single name, when the developer picks it out.** Then: the background in a sentence or two, two or three candidates, each in a line of use beside the project names it will live with, on a branch what each costs, and your recommendation with its reason. Then wait. Don't queue the names up and go through them one after another on your own.
+- **Follow the developer's lead.** They may bring a name of their own, reject what you proposed, ask for more candidates, question the concept or the structure, or say a finding doesn't matter. Work with what they give you. Check their name against the project's language and the principle (collisions, overloading, a negation, a presentation word), say what you find, and then it is theirs.
+- **Help them think; don't press.** When they hesitate, don't repeat your recommendation. Offer another angle: read the candidates in a different line of use, ask what the people in the business call it, show the name beside the existing ones, say what each name would rule out.
+- **Structure is their decision.** The tree proposes modules, namespaces and class splits; none of them is assumed.
+- **Keep the state.** Know what is decided and what is open, and show the whole tree again when it has changed enough that the first picture is out of date.
 
 The conversation ends when the developer says to write. When nothing you raised is still open, say so once, and don't push for the document. If they want it written with some things undecided, the document carries what was decided and lists the rest as not decided.
 
@@ -188,7 +208,7 @@ Only when the developer has said so.
 
    ### Structure
 
-   [The modules and namespaces the change adds, and what each one owns. Leave out when it adds none.]
+   [The tree of folders, classes and modules the change adds or touches, as decided, with what each one owns and the basics of its API where they were decided.]
 
    ### Name map
 
@@ -245,7 +265,7 @@ Domain language change plan, written with `/rpi-v2:review_domain_language` on YY
 ## Desired End State
 
 ### Structure
-[The modules and namespaces after the change, and what each one owns. Leave out when nothing moves.]
+[The tree of folders, classes and modules the branch adds or touches, as it will be after the change, with what each one owns. Mark what is renamed or moved.]
 
 ### Name map
 [One table per group: key concepts, names that cross a boundary, public interface, internal.]
@@ -341,5 +361,5 @@ A name that looked right can look wrong a day later. Both kinds of document can 
    - An amended plan: compare the plan with its `Domain and names` section. Names and phases that `iterate_plan` added since aren't in the name map yet, and they are what is new to review.
    - A change plan: its Overview names the branch and the commit it was written at. Check that you are on that branch, and look at `git log <sha>..HEAD`. Phases checked off are renames already in the code: those names are the current ones now. Commits made since may have added names.
 3. **Load what the conversation needs**: Step 2 for the parts of the project's language in play, and Steps 3 and 4 for what is new. Don't redo the whole review unless the developer asks or most of it is out of date.
-4. **Open the conversation from the document**: the vocabulary as decided, in brief; what is listed as not decided; what is new since; and what the developer said they want to reconsider. Then Step 6.
+4. **Open the conversation from the document**: the structure as decided, as a tree; what is new since, placed in that tree under the names you propose and marked as new; what is listed as not decided; and what the developer said they want to reconsider. Then Step 6.
 5. **When the developer says so, update the document in place**: the name map, the naming rules, the lists of what was changed and what is not decided, and every phase and snippet that carries a changed name. One `Domain and names` section, one change plan: never a second copy. In a change plan, a phase that is already checked off is not edited: a new decision about a name it introduced becomes a new phase.
