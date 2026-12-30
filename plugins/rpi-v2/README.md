@@ -315,7 +315,6 @@ These agents are spawned in parallel by `/rpi-v2:review-pr`, which picks the ros
 - Fixes each finding or reports it with a reason; asks only when a fix would change the developer's own decision
 - Interactive: after the report, the developer pushes back, picks up reported findings or points at areas, and the review continues
 - Runs the project's tests and linters, commits on top without rewriting history, never commits `thoughts/`, pushes nothing
-- Notes the clock at step boundaries, inside commands it runs anyway, so a timing breakdown is measured when you ask for one
 - Usage: `/rpi-v2:review_code [base-branch] [PR number] [plan-path] [instructions]`
 
 **`/rpi-v2:review_domain_language`** - Make sure a plan or a branch has not disturbed the project's domain language (optional step)

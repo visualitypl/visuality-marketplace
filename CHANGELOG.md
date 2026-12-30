@@ -18,6 +18,13 @@ The marketplace version is a rollup of its plugins: the marketplace bumps to the
 
 Consumers pin the marketplace tag (`v<marketplace-version>`), which pins every plugin to the exact set shipped at that tag. Each release entry below lists which plugins moved and to what.
 
+## [1.5.1] — 2026-12-30
+
+### rpi-v2: 1.3.0 → 1.3.1 (patch)
+
+#### Removed
+- `review_code` no longer keeps time: the "Keeping time" section, which put `date` in front of commands at step boundaries, is gone, and so is its line in the README. It served a one-off measurement; no other skill keeps time, and it isn't `review_code`'s place.
+
 ## [1.5.0] — 2026-12-30
 
 ### rpi-v2: 1.2.0 → 1.3.0 (minor)

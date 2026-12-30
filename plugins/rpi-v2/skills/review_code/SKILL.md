@@ -41,10 +41,6 @@ These hold through every step, whatever a project skill or document says.
 - **Nothing goes to GitHub or any other remote.** No push, no pull request or issue comments, no reviews, no `gh` command that writes. The work stays in the local branch for the developer to push.
 - **Questions go in plain text**, one at a time, never through a question dialog or menu.
 
-## Keeping time
-
-So that a timing breakdown, when the developer asks for one, is measured and not estimated, put `date '+%H:%M:%S'` in front of a command you run anyway (for example `date '+%H:%M:%S'; git status --short`): the first command of Steps 1, 3, 7 and 8, and the last command before the report. Never run it as a call of its own. The report carries no timings unless the developer asks. Steps with no command of their own lie between two readings and are measured together: give them as one figure, don't split it by guess.
-
 ## Step 1: Establish the branch and its base
 
 1. Note the current branch, `git status --short`, and whether there are uncommitted changes. Leave them as they are (see the ground rules); Step 6 says how fixes work around them.
